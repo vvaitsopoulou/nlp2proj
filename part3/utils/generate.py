@@ -5,9 +5,18 @@ import argparse
 import os
 import json
 import random
+import re
+from collections.abc import Mapping
 from transformers import AutoTokenizer, AutoModelForCausalLM, set_seed
 from peft import PeftModel
 from tqdm import tqdm
+
+MODEL_IDS = {
+    "qwen-0.5b-instruct": "Qwen/Qwen2.5-0.5B-Instruct",
+    "qwen-1.5b-instruct": "Qwen/Qwen2.5-1.5B-Instruct",
+    "llama-1b-instruct": "meta-llama/Llama-3.2-1B-Instruct",
+    "llama-3b-instruct": "meta-llama/Llama-3.2-3B-Instruct",
+}
 
 class Generation:
     def __init__(self, model_name: str, device: str, 
@@ -26,14 +35,8 @@ class Generation:
         if use_bf16 and torch.cuda.is_available():
             kwargs["torch_dtype"] = torch.bfloat16
         
-        if model_name == "llama-3b-instruct":
-            mid = "meta-llama/Llama-3.2-3B-Instruct"
-        elif model_name == "qwen-0.5b-instruct":
-            mid = "Qwen/Qwen2.5-0.5B-Instruct"
-        elif model_name == "qwen-0.5b-instruct-ft-lora":
-            mid = "Qwen/Qwen2.5-0.5B-Instruct"
-        else:
-            raise ValueError(f"Model {model_name} not found")
+        # "qwen-0.5b-instruct-ft-lora" uses the same base model as "qwen-0.5b-instruct"
+        mid = MODEL_IDS[model_name.replace("-ft-lora", "")]
 
         if "ft-lora" in model_name:
             adapter_path = self.adapter_path
@@ -62,7 +65,7 @@ class Generation:
         )
         if isinstance(t, torch.Tensor):
             t = t.tolist()
-        if isinstance(t, dict):
+        if isinstance(t, Mapping):
             t = t["input_ids"]
         # apply_chat_template may return a nested batch of size 1
         if len(t) > 0 and isinstance(t[0], list):
@@ -168,17 +171,16 @@ class Generation:
             grouped.append(generated_strings[start : start + num_return_sequences])
         return generated_tokens, grouped
 
+LABEL_NAMES = {0: "entailment", 1: "neutral", 2: "contradiction"}
+# word stems, so "entails" or "Contradiction." still count
+LABEL_STEMS = {"entail": 0, "neutral": 1, "contradict": 2}
+
 def parse_generated_string(generated_string: str) -> int:
-    if "A" in generated_string:
-        return 0
-    elif "B" in generated_string:
-        return 1
-    elif "C" in generated_string:
-        return 2
-    elif "D" in generated_string:
-        return 3
-    else:
+    # only the start of the answer counts, so "not entailment but neutral" is not read as entailment
+    match = re.match(r"\W*(entail|neutral|contradict)", generated_string.lower())
+    if match is None:
         return -1
+    return LABEL_STEMS[match.group(1)]
 
 
 if __name__ == "__main__":
@@ -187,13 +189,15 @@ if __name__ == "__main__":
     args.add_argument("--fold", type=int, default=None)
     args.add_argument("--instruction_type", type=str, default="0-shot", choices=["0-shot", "few-shot"])
     args.add_argument("--device", type=str, default="cuda")
-    args.add_argument("--model_name", type=str, default="qwen-0.5b-instruct", choices=["qwen-0.5b-instruct", "llama-3b-instruct", "qwen-0.5b-instruct-ft-lora"])
+    args.add_argument("--model_name", type=str, default="qwen-0.5b-instruct", choices=list(MODEL_IDS) + [name + "-ft-lora" for name in MODEL_IDS])
     args.add_argument("--input_path", type=str, default="/home/eilia/nlp1/part3/data/cross_validation_sets.pkl")
     args.add_argument("--output_path", type=str, default="/home/eilia/nlp1/part3/predictions")
     args.add_argument("--seed", type=int, default=0)
     args.add_argument("--adapter_path", type=str, default=None)
     args.add_argument("--num_examples_per_class", type=int, default=1)
     args.add_argument("--batch_size", type=int, default=16)
+    # the answer is one word, so a long budget only lets the model ramble
+    args.add_argument("--max_new_tokens", type=int, default=10)
     args = args.parse_args()
 
     random.seed(args.seed)
@@ -204,28 +208,26 @@ if __name__ == "__main__":
     
     original_model_name = args.model_name.split("-ft")[0]
 
-    instruction = """You are a bot that predicts the category of a news article. 
-            The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
-            Just respond with the letter of the category (A/B/C/D)."""
+    instruction = """You are given a premise and a hypothesis.
+Decide whether the premise entails the hypothesis, contradicts it, or neither (neutral).
+Respond with exactly one word: entailment, neutral or contradiction."""
     if args.instruction_type == "few-shot":
-        # We use 1 sampled instance from each class from the training set to create the few-shot examples
         examples_folds = {}
         for fold, data in sets[0].items():
             #We randomly choose examples from each class from the training set to create the few-shot examples
-            examples_text = "Here are some examples of inputs and outputs:\n"
+            examples_text = "\n\nHere are some examples of inputs and outputs:\n"
             examples = data["training"]
-            
-            #Sample 1 example from each class
+
+            #Sample num_examples_per_class examples from each class
             gold_labels = [x[1] for x in examples]
             unique_labels = list(set(gold_labels))
-            # Match instruction / user turn / fine-tuning: Answer: + letter A/B/C/D
-            map_label_to_letter = {0: "A", 1: "B", 2: "C", 3: "D"}
+            # Match instruction / user turn / fine-tuning: Answer: + label word
             for l in unique_labels:
-                index_for_class = [i for i, x in enumerate(gold_labels) if x == l]   
+                index_for_class = [i for i, x in enumerate(gold_labels) if x == l]
                 chosen_index = random.sample(index_for_class, args.num_examples_per_class)
-                letter = map_label_to_letter[l]
-                examples_text += f"Input: {examples[chosen_index[0]][0]}\nAnswer: {letter}\n"
-            
+                for i in chosen_index:
+                    examples_text += f"Input: {examples[i][0]}\nAnswer: {LABEL_NAMES[l]}\n"
+
             examples_folds[fold] = instruction + examples_text
             print(examples_folds)
     elif args.instruction_type != "0-shot":
@@ -316,7 +318,8 @@ if __name__ == "__main__":
         
         # Initialize generation (use fold from input path, same as predictions key)
         gen = Generation(
-            args.model_name, device=args.device, adapter_path=resolve_adapter_path(fold)
+            args.model_name, device=args.device, adapter_path=resolve_adapter_path(fold),
+            max_new_tokens=args.max_new_tokens,
         )
 
         if args.instruction_type == "few-shot":
@@ -336,6 +339,7 @@ if __name__ == "__main__":
                         args.model_name,
                         device=args.device,
                         adapter_path=resolve_adapter_path(fold),
+                        max_new_tokens=args.max_new_tokens,
                     )
 
                 if args.instruction_type == "few-shot":
@@ -358,6 +362,7 @@ if __name__ == "__main__":
                 args.model_name,
                 device=args.device,
                 adapter_path=resolve_adapter_path(args.fold),
+                max_new_tokens=args.max_new_tokens,
             )
 
             generate_predictions(
