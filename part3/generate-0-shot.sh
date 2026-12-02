@@ -13,12 +13,11 @@ PROJECT_HOME=${HOME}/nlp1
 INSTRUCTION_TYPE="0-shot"
 MODEL_NAME="qwen-0.5b-instruct"
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
-# separate folder, part3/predictions already holds the tutorial's AG News files with the same names
-OUTPUT_ID_PATH="part3/predictions/snli"
+OUTPUT_ID_PATH="part3/predictions"
 
 echo "Activating environment"
 #Add the path to the virtual environment you have created
-source ${HOME}/nlp1/.venv/bin/activate
+source /home/eilia/nlp1-student/.venv/bin/activate
 
 echo "Executing python script"
 #Generating the in-distribution predictions
@@ -26,7 +25,6 @@ python3 part3/utils/generate.py \
   --instruction_type "${INSTRUCTION_TYPE}" \
   --model_name "${MODEL_NAME}" \
   --input_path "${INPUT_ID_PATH}" \
-  --output_path "${OUTPUT_ID_PATH}" \
-  --batch_size 64
+  --output_path "${OUTPUT_ID_PATH}"
 
 date '+[%H:%M:%S-%d/%m/%y]'
