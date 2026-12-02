@@ -1,0 +1,113 @@
+{
+  "n": 2000,
+  "accuracy": 0.702,
+  "invalid_rate": 0.0,
+  "accuracy_on_valid": 0.702,
+  "macro_f1": 0.6954017440612638,
+  "per_class": {
+    "entailment": {
+      "precision": 0.7581903276131046,
+      "recall": 0.7178729689807977,
+      "f1": 0.7374810318664643,
+      "support": 677
+    },
+    "neutral": {
+      "precision": 0.6336996336996337,
+      "recall": 0.5266362252663622,
+      "f1": 0.5752285951787198,
+      "support": 657
+    },
+    "contradiction": {
+      "precision": 0.7035670356703567,
+      "recall": 0.8588588588588588,
+      "f1": 0.7734956051386072,
+      "support": 666
+    }
+  },
+  "confusion": [
+    [
+      486,
+      161,
+      30,
+      0
+    ],
+    [
+      100,
+      346,
+      211,
+      0
+    ],
+    [
+      55,
+      39,
+      572,
+      0
+    ]
+  ],
+  "confusion_cols": [
+    "entailment",
+    "neutral",
+    "contradiction",
+    "invalid"
+  ],
+  "pred_distribution": {
+    "entailment": 0.3205,
+    "neutral": 0.273,
+    "contradiction": 0.4065,
+    "invalid": 0.0
+  },
+  "seconds": 3.012317419052124,
+  "items_per_second": 663.9406549092471,
+  "args": {
+    "step0": "data/step0_data.pkl",
+    "model": "qwen-0.5b",
+    "adapter": null,
+    "split": "screen",
+    "cv_seed": 0,
+    "fold": 0,
+    "mode": "score",
+    "template": "definitional",
+    "verbalizer": "letters",
+    "option_order": "012",
+    "demo_placement": "turns",
+    "shots_per_class": 0,
+    "demo_seed": 0,
+    "demo_order": "shuffle",
+    "demo_labels": "gold",
+    "batch_size": 64,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "num_samples": 1,
+    "gen_seed": 0,
+    "limit": null,
+    "out": "predictions",
+    "tag": null,
+    "allow_test": false
+  },
+  "prompt_config": {
+    "template": "definitional",
+    "verbalizer": "letters",
+    "option_order": [
+      0,
+      1,
+      2
+    ],
+    "demo_placement": "turns"
+  },
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "datasets": null,
+    "cuda": "NVIDIA A100-SXM4-40GB"
+  },
+  "data_fingerprints": {
+    "working_set": "916a4a1604186536be5f787cc0d880519fc8b48ecdcefb4da571edd91ece5e71",
+    "dev": "c29542f144c497b90613f20222f091889304c1a78a60d1677a7632f81e0a8d47",
+    "test": "d09d4209d03bfd9f6a101f64a32b5dea7665a78fc6c8ec48e37f675df8cfae37",
+    "screen": "46086e61055318cb6dbe24b81817f67d853db1ef0f22b9498457212437cad564",
+    "demo_pool": "227b07f872022883a43d661be0e7d01506f00241291a1c6d4e287b0cddeca617"
+  }
+}

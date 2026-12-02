@@ -1,0 +1,8 @@
+{
+  "tokenizer": "Qwen/Qwen2.5-3B-Instruct",
+  "chat_kwargs": {
+    "date_string": "26 Jul 2024"
+  },
+  "n_tokens": 118,
+  "rendered": "<|im_start|>system\nYou are given a premise and a hypothesis. Decide how the hypothesis relates to the premise. The options are:\n(A) entailment: the hypothesis is definitely true given the premise\n(B) neutral: the hypothesis might or might not be true given the premise\n(C) contradiction: the hypothesis is definitely false given the premise\nRespond with the letter of the correct option only.<|im_end|>\n<|im_start|>user\nPremise: A man in a red costume and woman in a bikini are passing a crowd of people.\nHypothesis: two people are wearing suits<|im_end|>\n<|im_start|>assistant\n"
+}

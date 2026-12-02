@@ -1,0 +1,8 @@
+{
+  "tokenizer": "meta-llama/Llama-3.2-3B-Instruct",
+  "chat_kwargs": {
+    "date_string": "26 Jul 2024"
+  },
+  "n_tokens": 140,
+  "rendered": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nYou are given a premise and a hypothesis. Decide how the hypothesis relates to the premise. The options are:\n(A) entailment: the hypothesis is definitely true given the premise\n(B) neutral: the hypothesis might or might not be true given the premise\n(C) contradiction: the hypothesis is definitely false given the premise\nRespond with the letter of the correct option only.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nPremise: A man in a red costume and woman in a bikini are passing a crowd of people.\nHypothesis: two people are wearing suits<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+}

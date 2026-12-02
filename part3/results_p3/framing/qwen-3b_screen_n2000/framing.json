@@ -1,0 +1,48 @@
+{
+  "model": "qwen-3b",
+  "split": "screen",
+  "n": 2000,
+  "table": [
+    {
+      "framing": "C: score options",
+      "accuracy": 0.807,
+      "invalid_rate": 0.0,
+      "acc_on_valid": 0.807,
+      "items_per_s": 204.9,
+      "note": "primary; gives per-class probabilities, 0 invalid by construction"
+    },
+    {
+      "framing": "B: generate letter",
+      "accuracy": 0.8215,
+      "invalid_rate": 0.0,
+      "acc_on_valid": 0.8215,
+      "items_per_s": 148.6,
+      "note": "agrees with C on 0.977 of B-valid items"
+    },
+    {
+      "framing": "A: generate word",
+      "accuracy": 0.891,
+      "invalid_rate": 0.0,
+      "acc_on_valid": 0.891,
+      "items_per_s": 139.7,
+      "note": "natural phrasing; strict first-word parse"
+    },
+    {
+      "framing": "A: generate word (lenient)",
+      "accuracy": 0.891,
+      "invalid_rate": 0.0,
+      "acc_on_valid": 0.891,
+      "items_per_s": 139.7,
+      "note": "label name anywhere in the output"
+    }
+  ],
+  "bc_agreement": 0.977,
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "datasets": null,
+    "cuda": "NVIDIA A100-SXM4-40GB"
+  }
+}

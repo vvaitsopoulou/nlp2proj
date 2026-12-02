@@ -1,0 +1,35 @@
+{
+  "n": 200,
+  "split": "validation",
+  "rougeL": {
+    "guided_mean": 0.2262,
+    "control_mean": 0.2249,
+    "gap_mean": 0.0013,
+    "gap_ci95": [
+      -0.0262,
+      0.0292
+    ],
+    "gap_excludes_zero": false,
+    "frac_guided_higher": 0.465
+  },
+  "f1": {
+    "guided_mean": 0.2498,
+    "control_mean": 0.2584,
+    "gap_mean": -0.0086,
+    "gap_ci95": [
+      -0.039,
+      0.0213
+    ],
+    "gap_excludes_zero": false,
+    "frac_guided_higher": 0.43
+  },
+  "model": "llama-3b",
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "datasets": null,
+    "cuda": "NVIDIA A100-SXM4-40GB"
+  }
+}

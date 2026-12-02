@@ -4,6 +4,12 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# --- SECRETS: never commit ---
+*token*.txt
+part3/llama-acces-token.txt
+.env
+*.key
+
 # --- embeddings (re-downloaded by setup_vast.sh; never commit) ---
 *.zip
 *.vec

@@ -1,0 +1,153 @@
+{
+  "n": 40000,
+  "accuracy": 0.686625,
+  "invalid_rate": 0.0,
+  "accuracy_on_valid": 0.686625,
+  "macro_f1": 0.679343848965087,
+  "per_class": {
+    "entailment": {
+      "precision": 0.7077491911877984,
+      "recall": 0.6879820292025458,
+      "f1": 0.6977256331396894,
+      "support": 13355
+    },
+    "neutral": {
+      "precision": 0.6365510777881912,
+      "recall": 0.5104464151510597,
+      "f1": 0.5665665665665666,
+      "support": 13306
+    },
+    "contradiction": {
+      "precision": 0.7025324198678737,
+      "recall": 0.8610090711447634,
+      "f1": 0.7737393471890053,
+      "support": 13339
+    }
+  },
+  "confusion": [
+    [
+      9188,
+      3320,
+      847,
+      0
+    ],
+    [
+      2498,
+      6792,
+      4016,
+      0
+    ],
+    [
+      1296,
+      558,
+      11485,
+      0
+    ]
+  ],
+  "confusion_cols": [
+    "entailment",
+    "neutral",
+    "contradiction",
+    "invalid"
+  ],
+  "pred_distribution": {
+    "entailment": 0.32455,
+    "neutral": 0.26675,
+    "contradiction": 0.4087,
+    "invalid": 0.0
+  },
+  "fold_accuracies": {
+    "0": [
+      0.679375,
+      0.6885,
+      0.695625,
+      0.686875,
+      0.68275
+    ],
+    "3": [
+      0.68675,
+      0.693125,
+      0.686,
+      0.678375,
+      0.688875
+    ],
+    "5": [
+      0.68575,
+      0.6875,
+      0.687625,
+      0.6875,
+      0.68475
+    ],
+    "flat": [
+      0.679375,
+      0.6885,
+      0.695625,
+      0.686875,
+      0.68275,
+      0.68675,
+      0.693125,
+      0.686,
+      0.678375,
+      0.688875,
+      0.68575,
+      0.6875,
+      0.687625,
+      0.6875,
+      0.68475
+    ]
+  },
+  "seconds": 48.92385482788086,
+  "items_per_second": 817.5970626338441,
+  "args": {
+    "step0": "data/step0_data.pkl",
+    "model": "qwen-0.5b",
+    "adapter": null,
+    "split": "working_set",
+    "cv_seed": 0,
+    "fold": 0,
+    "mode": "score",
+    "template": "definitional",
+    "verbalizer": "letters",
+    "option_order": "012",
+    "demo_placement": "turns",
+    "shots_per_class": 0,
+    "demo_seed": 0,
+    "demo_order": "shuffle",
+    "demo_labels": "gold",
+    "batch_size": 64,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "num_samples": 1,
+    "gen_seed": 0,
+    "limit": null,
+    "out": "predictions",
+    "tag": null,
+    "allow_test": false
+  },
+  "prompt_config": {
+    "template": "definitional",
+    "verbalizer": "letters",
+    "option_order": [
+      0,
+      1,
+      2
+    ],
+    "demo_placement": "turns"
+  },
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "datasets": null,
+    "cuda": "NVIDIA A100-SXM4-40GB"
+  },
+  "data_fingerprints": {
+    "working_set": "916a4a1604186536be5f787cc0d880519fc8b48ecdcefb4da571edd91ece5e71",
+    "dev": "c29542f144c497b90613f20222f091889304c1a78a60d1677a7632f81e0a8d47",
+    "test": "d09d4209d03bfd9f6a101f64a32b5dea7665a78fc6c8ec48e37f675df8cfae37",
+    "screen": "46086e61055318cb6dbe24b81817f67d853db1ef0f22b9498457212437cad564",
+    "demo_pool": "227b07f872022883a43d661be0e7d01506f00241291a1c6d4e287b0cddeca617"
+  }
+}
