@@ -1,0 +1,358 @@
+[
+  {
+    "check": "data: folds, demo pool and screening set",
+    "ok": true,
+    "sizes": {
+      "train_pool": 549191,
+      "working_set": 40000,
+      "demo_pool": 509101,
+      "dev": 9842,
+      "test": 9824,
+      "screen": 2000
+    }
+  },
+  {
+    "check": "item 1: strict parser",
+    "ok": true,
+    "failures": [],
+    "tutorial_parser_wrong_on": [
+      "Answer: B",
+      "A man is playing a guitar.",
+      "The answer is B",
+      "Answer:",
+      "ABC"
+    ],
+    "permuted_options_ok": true
+  },
+  {
+    "check": "item 1: strict parser",
+    "ok": true,
+    "failures": [],
+    "tutorial_parser_wrong_on": [
+      "Answer: B",
+      "A man is playing a guitar.",
+      "The answer is B",
+      "Answer:",
+      "ABC"
+    ],
+    "permuted_options_ok": true
+  },
+  {
+    "check": "items 1/3: batched scoring == one-by-one",
+    "ok": true,
+    "max_prob_diff": "5.90e-06 (tol 0.0001, dtype torch.float32)",
+    "same_pred_rate": 1.0
+  },
+  {
+    "check": "items 1/3: batched scoring == one-by-one",
+    "ok": true,
+    "max_prob_diff": "8.23e-06 (tol 0.0001, dtype torch.float32)",
+    "same_pred_rate": 1.0
+  },
+  {
+    "check": "items 1/2/3: scoring agrees with greedy where greedy starts with an option",
+    "ok": null,
+    "greedy_first_token_is_option": "0/48",
+    "agreement": "0/0",
+    "generation_invalid_rate": 0.0,
+    "mean_option_mass": 0.043601409289597846,
+    "first_generations": [
+      "(C)",
+      "(C) contradiction",
+      "(C) contradiction: the",
+      "(A)",
+      "(B)"
+    ]
+  },
+  {
+    "check": "item 3b: model generation defaults are not inherited",
+    "ok": true,
+    "shipped_defaults": {
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "repetition_penalty": 1.1,
+      "max_new_tokens": null
+    },
+    "after_load_model": {
+      "do_sample": null,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": null
+    },
+    "our_sampling_config": {
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 1.0,
+      "top_k": 0,
+      "repetition_penalty": 1.0
+    }
+  },
+  {
+    "check": "item 4: few-shot demos",
+    "ok": true,
+    "per_class": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+    },
+    "same_seed_same_demos": true,
+    "new_seed_new_demos": true,
+    "overlap_with_working_set": 0,
+    "label_order_shuffled": [
+      0,
+      1,
+      0,
+      2,
+      2,
+      1
+    ],
+    "chat_messages": 14
+  },
+  {
+    "check": "items 5/6/12: prompt for Qwen/Qwen2.5-0.5B-Instruct",
+    "ok": true,
+    "n_prompt_tokens": 110,
+    "template_adds_date": false,
+    "date_pinned": true,
+    "training_target": "'A<|im_end|>\\n'",
+    "rendered_prompt": "\n<|im_start|>system\nYou are given a premise and a hypothesis. Decide how the hypothesis relates to the premise. The options are:\n(A) entailment: the hypothesis is definitely true given the premise\n(B) neutral: the hypothesis might or might not be true given the premise\n(C) contradiction: the hypothesis is definitely false given the premise\nRespond with the letter of the correct option only.<|im_end|>\n<|im_start|>user\nPremise: A man is playing a guitar on stage.\nHypothesis: A man is performing music.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+    "check": "items 5/6/12: prompt for Qwen/Qwen2.5-3B-Instruct",
+    "ok": true,
+    "n_prompt_tokens": 110,
+    "template_adds_date": false,
+    "date_pinned": true,
+    "training_target": "'A<|im_end|>\\n'",
+    "rendered_prompt": "\n<|im_start|>system\nYou are given a premise and a hypothesis. Decide how the hypothesis relates to the premise. The options are:\n(A) entailment: the hypothesis is definitely true given the premise\n(B) neutral: the hypothesis might or might not be true given the premise\n(C) contradiction: the hypothesis is definitely false given the premise\nRespond with the letter of the correct option only.<|im_end|>\n<|im_start|>user\nPremise: A man is playing a guitar on stage.\nHypothesis: A man is performing music.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+    "check": "items 5/6/12: prompt for meta-llama/Llama-3.2-3B-Instruct",
+    "ok": true,
+    "n_prompt_tokens": 132,
+    "template_adds_date": true,
+    "date_pinned": true,
+    "training_target": "'A<|eot_id|>'",
+    "rendered_prompt": "\n<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nYou are given a premise and a hypothesis. Decide how the hypothesis relates to the premise. The options are:\n(A) entailment: the hypothesis is definitely true given the premise\n(B) neutral: the hypothesis might or might not be true given the premise\n(C) contradiction: the hypothesis is definitely false given the premise\nRespond with the letter of the correct option only.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nPremise: A man is playing a guitar on stage.\nHypothesis: A man is performing music.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+    "check": "item 7: loss on the answer only",
+    "ok": true,
+    "loss_tokens_completion": [
+      3,
+      3
+    ],
+    "loss_tokens_tutorial_style": [
+      109,
+      106
+    ],
+    "completion_targets": [
+      "'C<|im_end|>\\n'",
+      "'A<|im_end|>\\n'"
+    ],
+    "train_prompt_equals_inference_prompt": true
+  },
+  {
+    "check": "item 1/3: option tokens",
+    "ok": true,
+    "all_6_orders_ok": true,
+    "letters": [
+      "'A'=32",
+      "'B'=33",
+      "'C'=34"
+    ],
+    "names": [
+      "'ent'=306",
+      "'neutral'=59568",
+      "'contr'=8222"
+    ],
+    "yesno": [
+      "'yes'=9693",
+      "'maybe'=36760",
+      "'no'=2152"
+    ]
+  },
+  {
+    "check": "item 7: loss on the answer only",
+    "ok": true,
+    "loss_tokens_completion": [
+      3,
+      3
+    ],
+    "loss_tokens_tutorial_style": [
+      109,
+      106
+    ],
+    "completion_targets": [
+      "'C<|im_end|>\\n'",
+      "'A<|im_end|>\\n'"
+    ],
+    "train_prompt_equals_inference_prompt": true
+  },
+  {
+    "check": "item 1/3: option tokens",
+    "ok": true,
+    "all_6_orders_ok": true,
+    "letters": [
+      "'A'=32",
+      "'B'=33",
+      "'C'=34"
+    ],
+    "names": [
+      "'ent'=306",
+      "'neutral'=59568",
+      "'contr'=8222"
+    ],
+    "yesno": [
+      "'yes'=9693",
+      "'maybe'=36760",
+      "'no'=2152"
+    ]
+  },
+  {
+    "check": "item 7: loss on the answer only",
+    "ok": true,
+    "loss_tokens_completion": [
+      2,
+      2
+    ],
+    "loss_tokens_tutorial_style": [
+      130,
+      127
+    ],
+    "completion_targets": [
+      "'C<|eot_id|>'",
+      "'A<|eot_id|>'"
+    ],
+    "train_prompt_equals_inference_prompt": true
+  },
+  {
+    "check": "item 1/3: option tokens",
+    "ok": true,
+    "all_6_orders_ok": true,
+    "letters": [
+      "'A'=32",
+      "'B'=33",
+      "'C'=34"
+    ],
+    "names": [
+      "'ent'=306",
+      "'neutral'=60668",
+      "'contr'=8386"
+    ],
+    "yesno": [
+      "'yes'=9891",
+      "'maybe'=37860",
+      "'no'=2201"
+    ]
+  },
+  {
+    "check": "item 9: early-stopping slice is part of the training fold",
+    "ok": true,
+    "train": 28800,
+    "early_stopping": 3200,
+    "overlap_with_validation_fold": 0,
+    "es_labels": {
+      "2": 1065,
+      "0": 1072,
+      "1": 1063
+    }
+  },
+  {
+    "check": "item 8: same seed -> same losses",
+    "ok": true,
+    "max_gap_same_seed": 0.0,
+    "max_gap_other_seed": 0.38716714084148407,
+    "seed0": [
+      0.9107,
+      0.3005,
+      0.1965,
+      0.1576
+    ]
+  },
+  {
+    "check": "item 10: each side paraphrased separately",
+    "ok": true,
+    "n": 15,
+    "labels": {
+      "0": 5,
+      "2": 5,
+      "1": 5
+    },
+    "example": {
+      "PH": [
+        [
+          "An old asian man with a long gray beard stands out in a crowd.",
+          "An older man stands in a crowd."
+        ],
+        0
+      ],
+      "P'H": [
+        [
+          "<para> An old asian man with a long gray beard stands out in a crowd.",
+          "An older man stands in a crowd."
+        ],
+        0
+      ],
+      "PH'": [
+        [
+          "An old asian man with a long gray beard stands out in a crowd.",
+          "<para> An older man stands in a crowd."
+        ],
+        0
+      ],
+      "P'H'": [
+        [
+          "<para> An old asian man with a long gray beard stands out in a crowd.",
+          "<para> An older man stands in a crowd."
+        ],
+        0
+      ]
+    }
+  },
+  {
+    "check": "item 11: base model + LoRA adapter loads and scores",
+    "ok": true,
+    "preds": [
+      1,
+      2,
+      2,
+      0,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "check": "item 13: invalid outputs reported, never a class",
+    "ok": true,
+    "accuracy": 0.625,
+    "invalid_rate": 0.25,
+    "accuracy_on_valid": 0.8333,
+    "macro_f1": 0.7111,
+    "confusion_rows_gold_cols_pred_plus_invalid": [
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+]

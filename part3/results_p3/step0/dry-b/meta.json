@@ -1,0 +1,65 @@
+{
+  "run_config": {
+    "model": "qwen-0.5b",
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lr": 0.0002,
+    "epochs": 1,
+    "batch_size": 8,
+    "grad_accum": 1,
+    "eval_batch_size": 16,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "scheduler": "linear",
+    "loss_mask": "completion",
+    "es_frac": 0.1,
+    "eval_steps": 10,
+    "patience": 10,
+    "max_len": 1024,
+    "seed": 0,
+    "bf16": true
+  },
+  "prompt_config": {
+    "template": "definitional",
+    "verbalizer": "letters",
+    "option_order": [
+      0,
+      1,
+      2
+    ],
+    "demo_placement": "turns"
+  },
+  "hf_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_train_items": 256,
+  "n_es_items": 64,
+  "trainable_params": 1081344,
+  "total_params": 495114112,
+  "trainable_frac": 0.0021840298504761666,
+  "peak_gpu_mem_gb": null,
+  "gpu": null,
+  "wall_seconds": 2125.8193225860596,
+  "epochs_done": 1.0,
+  "train_tokens_per_second": 14.50922929916653,
+  "best_checkpoint": "c:\\Users\\PC\\Documents\\MSC_VUA\\NLP\\nlp1-student-tutorial2-2026\\part3\\results_p3\\step0\\dry-b\\checkpoints\\checkpoint-32",
+  "best_eval": {
+    "eval_loss": 0.18896614015102386,
+    "eval_answer_acc": 0.75
+  },
+  "global_steps": 32,
+  "adapter_mb": 15.781979,
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.2.0",
+    "cuda": null
+  }
+}
