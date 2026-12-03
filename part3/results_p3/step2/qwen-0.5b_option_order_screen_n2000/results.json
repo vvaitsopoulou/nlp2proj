@@ -1,0 +1,213 @@
+{
+  "axis": "option_order",
+  "model": "qwen-0.5b",
+  "n": 2000,
+  "results": [
+    {
+      "label": "012",
+      "config": {
+        "label": "012",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.5815,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5488361229471987,
+      "pred_distribution": {
+        "entailment": 0.072,
+        "neutral": 0.556,
+        "contradiction": 0.372,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "021",
+      "config": {
+        "label": "021",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          2,
+          1
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.401,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.4080596574163728,
+      "pred_distribution": {
+        "entailment": 0.2435,
+        "neutral": 0.5345,
+        "contradiction": 0.222,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "102",
+      "config": {
+        "label": "102",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          1,
+          0,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.4305,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.38999942498634493,
+      "pred_distribution": {
+        "entailment": 0.0995,
+        "neutral": 0.5865,
+        "contradiction": 0.314,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "120",
+      "config": {
+        "label": "120",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          1,
+          2,
+          0
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.2145,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.19743161549378216,
+      "pred_distribution": {
+        "entailment": 0.2255,
+        "neutral": 0.5195,
+        "contradiction": 0.255,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "201",
+      "config": {
+        "label": "201",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          2,
+          0,
+          1
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.405,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.3572915895805148,
+      "pred_distribution": {
+        "entailment": 0.2735,
+        "neutral": 0.2325,
+        "contradiction": 0.494,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "210",
+      "config": {
+        "label": "210",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          2,
+          1,
+          0
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.397,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.35544035250149725,
+      "pred_distribution": {
+        "entailment": 0.144,
+        "neutral": 0.5445,
+        "contradiction": 0.3115,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": null,
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

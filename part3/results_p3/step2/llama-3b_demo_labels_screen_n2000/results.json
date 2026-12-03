@@ -1,0 +1,114 @@
+{
+  "axis": "demo_labels",
+  "model": "llama-3b",
+  "n": 2000,
+  "results": [
+    {
+      "label": "gold",
+      "config": {
+        "label": "gold",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.648,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6545263324657564,
+      "pred_distribution": {
+        "entailment": 0.253,
+        "neutral": 0.458,
+        "contradiction": 0.289,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 409.9
+    },
+    {
+      "label": "random",
+      "config": {
+        "label": "random",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "random",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.525,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5297865057972875,
+      "pred_distribution": {
+        "entailment": 0.1915,
+        "neutral": 0.5535,
+        "contradiction": 0.255,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 409.9
+    },
+    {
+      "label": "flipped",
+      "config": {
+        "label": "flipped",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "flipped",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.4985,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.4873723522693463,
+      "pred_distribution": {
+        "entailment": 0.1415,
+        "neutral": 0.5795,
+        "contradiction": 0.279,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 409.9
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": null,
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

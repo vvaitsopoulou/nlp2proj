@@ -1,0 +1,543 @@
+{
+  "axis": "which_demos",
+  "model": "llama-3b",
+  "n": 2000,
+  "results": [
+    {
+      "label": "random_balanced-d0",
+      "config": {
+        "label": "random_balanced-d0",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.648,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6545263324657564,
+      "pred_distribution": {
+        "entailment": 0.253,
+        "neutral": 0.458,
+        "contradiction": 0.289,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 409.9
+    },
+    {
+      "label": "random_balanced-d1",
+      "config": {
+        "label": "random_balanced-d1",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 1,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.6,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5805847015720155,
+      "pred_distribution": {
+        "entailment": 0.1125,
+        "neutral": 0.592,
+        "contradiction": 0.2955,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 406.9
+    },
+    {
+      "label": "random_balanced-d2",
+      "config": {
+        "label": "random_balanced-d2",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 2,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.6125,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6170656254314194,
+      "pred_distribution": {
+        "entailment": 0.286,
+        "neutral": 0.3975,
+        "contradiction": 0.3165,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 370.9
+    },
+    {
+      "label": "random_balanced-d3",
+      "config": {
+        "label": "random_balanced-d3",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 3,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.5925,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5851035557942346,
+      "pred_distribution": {
+        "entailment": 0.1585,
+        "neutral": 0.544,
+        "contradiction": 0.2975,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 392.9
+    },
+    {
+      "label": "random_balanced-d4",
+      "config": {
+        "label": "random_balanced-d4",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 4,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.722,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.7130626061849791,
+      "pred_distribution": {
+        "entailment": 0.3515,
+        "neutral": 0.269,
+        "contradiction": 0.3795,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 391.9
+    },
+    {
+      "label": "random_unbalanced-d0",
+      "config": {
+        "label": "random_unbalanced-d0",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_unbalanced",
+        "decode": null
+      },
+      "accuracy": 0.613,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6042241576461158,
+      "pred_distribution": {
+        "entailment": 0.3365,
+        "neutral": 0.292,
+        "contradiction": 0.3715,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 376.9
+    },
+    {
+      "label": "random_unbalanced-d1",
+      "config": {
+        "label": "random_unbalanced-d1",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 1,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_unbalanced",
+        "decode": null
+      },
+      "accuracy": 0.494,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.4773166799092412,
+      "pred_distribution": {
+        "entailment": 0.1125,
+        "neutral": 0.6665,
+        "contradiction": 0.221,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 398.9
+    },
+    {
+      "label": "random_unbalanced-d2",
+      "config": {
+        "label": "random_unbalanced-d2",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 2,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_unbalanced",
+        "decode": null
+      },
+      "accuracy": 0.6075,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6192359551810415,
+      "pred_distribution": {
+        "entailment": 0.309,
+        "neutral": 0.462,
+        "contradiction": 0.229,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 389.9
+    },
+    {
+      "label": "random_unbalanced-d3",
+      "config": {
+        "label": "random_unbalanced-d3",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 3,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_unbalanced",
+        "decode": null
+      },
+      "accuracy": 0.709,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.679890551818442,
+      "pred_distribution": {
+        "entailment": 0.4575,
+        "neutral": 0.166,
+        "contradiction": 0.3765,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 368.9
+    },
+    {
+      "label": "random_unbalanced-d4",
+      "config": {
+        "label": "random_unbalanced-d4",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 4,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_unbalanced",
+        "decode": null
+      },
+      "accuracy": 0.584,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5789735723376385,
+      "pred_distribution": {
+        "entailment": 0.408,
+        "neutral": 0.2755,
+        "contradiction": 0.3165,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 368.9
+    },
+    {
+      "label": "hard-d0",
+      "config": {
+        "label": "hard-d0",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "hard",
+        "decode": null
+      },
+      "accuracy": 0.6245,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6353783968936991,
+      "pred_distribution": {
+        "entailment": 0.299,
+        "neutral": 0.44,
+        "contradiction": 0.261,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 418.9
+    },
+    {
+      "label": "hard-d1",
+      "config": {
+        "label": "hard-d1",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 1,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "hard",
+        "decode": null
+      },
+      "accuracy": 0.6365,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6452925199148819,
+      "pred_distribution": {
+        "entailment": 0.2625,
+        "neutral": 0.462,
+        "contradiction": 0.2755,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 367.9
+    },
+    {
+      "label": "hard-d2",
+      "config": {
+        "label": "hard-d2",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 2,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "hard",
+        "decode": null
+      },
+      "accuracy": 0.647,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6359475883425606,
+      "pred_distribution": {
+        "entailment": 0.38,
+        "neutral": 0.259,
+        "contradiction": 0.361,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 404.9
+    },
+    {
+      "label": "hard-d3",
+      "config": {
+        "label": "hard-d3",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 3,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "hard",
+        "decode": null
+      },
+      "accuracy": 0.642,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.640390298282524,
+      "pred_distribution": {
+        "entailment": 0.3345,
+        "neutral": 0.3255,
+        "contradiction": 0.34,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 369.9
+    },
+    {
+      "label": "hard-d4",
+      "config": {
+        "label": "hard-d4",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 4,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "hard",
+        "decode": null
+      },
+      "accuracy": 0.667,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.6048544419014629,
+      "pred_distribution": {
+        "entailment": 0.5085,
+        "neutral": 0.0925,
+        "contradiction": 0.399,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 353.9
+    },
+    {
+      "label": "nn",
+      "config": {
+        "label": "nn",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "nn",
+        "decode": null
+      },
+      "accuracy": 0.598,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5994831735894989,
+      "pred_distribution": {
+        "entailment": 0.253,
+        "neutral": 0.419,
+        "contradiction": 0.328,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 365.1
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": null,
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

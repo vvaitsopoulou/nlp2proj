@@ -1,0 +1,86 @@
+{
+  "axis": "calibration",
+  "model": "qwen-3b",
+  "n": 2000,
+  "results": [
+    {
+      "label": "none [anchor]",
+      "config": {
+        "label": "none [anchor]",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.8625,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.8646515953771733,
+      "pred_distribution": {
+        "entailment": 0.302,
+        "neutral": 0.4245,
+        "contradiction": 0.2735,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "contextual",
+      "config": {
+        "label": "contextual",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": true,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "p_cf": [
+        0.0,
+        0.9949,
+        0.0051
+      ],
+      "accuracy": 0.8925,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.8927841236912014,
+      "pred_distribution": {
+        "entailment": 0.3385,
+        "neutral": 0.3585,
+        "contradiction": 0.303,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": null,
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

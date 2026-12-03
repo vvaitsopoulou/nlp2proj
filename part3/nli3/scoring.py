@@ -76,14 +76,16 @@ def option_answer_tokens(tok, cfg: PromptConfig) -> list[list[int]]:
     return out
 
 
-def _logits_kwargs(model) -> dict:
-    """Ask the model for last-position logits only (saves B x L x 150k floats)."""
+def _logits_kwargs(model, n: int = 1) -> dict:
+    """Ask the model to compute only the last n positions' logits (saves B x L x 150k
+    floats). Returns {} when the model's forward supports neither flag, in which case the
+    caller must slice the full-sequence logits itself."""
     base = model.get_base_model() if hasattr(model, "get_base_model") else model
     params = inspect.signature(base.forward).parameters
     if "logits_to_keep" in params:
-        return {"logits_to_keep": 1}
+        return {"logits_to_keep": n}
     if "num_logits_to_keep" in params:
-        return {"num_logits_to_keep": 1}
+        return {"num_logits_to_keep": n}
     return {}
 
 
@@ -132,8 +134,14 @@ def score_sequences(model, prompts: Sequence[Sequence[int]], options_tokens: Seq
         al = len(opt)
         seqs = [list(p) + list(opt) for p in prompts]
         ids, att, pos = _left_pad(seqs, pad_id, device)
-        logits = model(input_ids=ids, attention_mask=att, position_ids=pos, use_cache=False).logits
-        logp = logits[:, -al - 1:-1, :].float().log_softmax(-1)      # logits at t-1 predict token t
+        # Only the last al+1 positions' logits are needed (the predictors of the al answer
+        # tokens). Asking the model for just those keeps memory at B x (al+1) x vocab instead
+        # of B x L x vocab -- the long-prompt OOM fix. If the model supports neither flag we
+        # fall back to slicing the full-sequence logits (identical result, more memory).
+        lk = _logits_kwargs(model, al + 1)
+        logits = model(input_ids=ids, attention_mask=att, position_ids=pos, use_cache=False, **lk).logits
+        window = logits if lk else logits[:, -al - 1:, :]
+        logp = window[:, :-1, :].float().log_softmax(-1)             # logits at t-1 predict token t
         idx = torch.tensor(opt, device=device).view(1, al, 1).expand(ids.size(0), al, 1)
         g = logp.gather(-1, idx).squeeze(-1).sum(-1)                 # [B] summed answer log-prob
         raw[:, o] = (g / al if length_normalize else g).cpu()

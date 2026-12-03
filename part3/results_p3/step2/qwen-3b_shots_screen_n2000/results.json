@@ -1,0 +1,180 @@
+{
+  "axis": "shots",
+  "model": "qwen-3b",
+  "n": 2000,
+  "results": [
+    {
+      "label": "0-shot",
+      "config": {
+        "label": "0-shot",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 0,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.8625,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.8646515953771733,
+      "pred_distribution": {
+        "entailment": 0.302,
+        "neutral": 0.4245,
+        "contradiction": 0.2735,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 115.9
+    },
+    {
+      "label": "3-shot",
+      "config": {
+        "label": "3-shot",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 1,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.898,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.8987512424690397,
+      "pred_distribution": {
+        "entailment": 0.3265,
+        "neutral": 0.37,
+        "contradiction": 0.3035,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 223.9
+    },
+    {
+      "label": "6-shot",
+      "config": {
+        "label": "6-shot",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 2,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.9085,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.9081510388591848,
+      "pred_distribution": {
+        "entailment": 0.3425,
+        "neutral": 0.328,
+        "contradiction": 0.3295,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 387.9
+    },
+    {
+      "label": "12-shot",
+      "config": {
+        "label": "12-shot",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 4,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.909,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.9091282563699989,
+      "pred_distribution": {
+        "entailment": 0.324,
+        "neutral": 0.343,
+        "contradiction": 0.333,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 594.9
+    },
+    {
+      "label": "24-shot",
+      "config": {
+        "label": "24-shot",
+        "template": "definitional",
+        "verbalizer": "letters",
+        "option_order": [
+          0,
+          1,
+          2
+        ],
+        "demo_placement": "turns",
+        "method": "sequence",
+        "calibrate": false,
+        "n_per_class": 8,
+        "demo_seed": 0,
+        "demo_order": "shuffle",
+        "demo_labels": "gold",
+        "demo_select": "random_balanced",
+        "decode": null
+      },
+      "accuracy": 0.902,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.9022797590105106,
+      "pred_distribution": {
+        "entailment": 0.3215,
+        "neutral": 0.348,
+        "contradiction": 0.3305,
+        "invalid": 0.0
+      },
+      "mean_option_mass": null,
+      "n_tokens_mean": 1112.9
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": null,
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}
