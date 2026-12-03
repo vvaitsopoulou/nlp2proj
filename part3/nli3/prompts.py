@@ -37,25 +37,51 @@ DEFINITIONS = (
     "the hypothesis is definitely false given the premise",
 )
 
-# Instruction templates. Step 2 adds more; each needs {options} and {answer_unit}.
-# with_definitions controls whether each option line carries its definition.
+# Instruction templates. Each needs {options} and {answer_unit}.
+#
+# The INSTRUCTION-axis templates (Step 2) hold the options block CONSTANT (same format,
+# with definitions) and vary only the framing sentence(s), so the axis is a clean
+# one-variable test of "does the instruction wording matter?" with the answer format fixed.
+# This mirrors Webson & Pavlick (2022): irrelevant and misleading controls describe the
+# task wrongly but keep the same options, testing whether the instruction adds anything
+# over the label words themselves. The snli_annotator template states SNLI's own
+# crowdworker convention (same photo; assume the caption is true), after Proebsting &
+# Poliak (2024). Separate axes vary the verbalizer and option order.
+_TAIL = "\n{options}\nRespond with the {answer_unit} of the correct option only."
 TEMPLATES = {
-    "definitional": {
-        "text": (
-            "You are given a premise and a hypothesis. Decide how the hypothesis "
-            "relates to the premise. The options are:\n{options}\n"
-            "Respond with the {answer_unit} of the correct option only."
-        ),
-        "with_definitions": True,
-    },
-    "minimal": {
-        "text": (
-            "Does the premise entail the hypothesis? The options are:\n{options}\n"
-            "Respond with the {answer_unit} of the correct option only."
-        ),
-        "with_definitions": False,
-    },
+    # --- instruction axis (options held constant: letters + definitions) ---
+    "definitional": {"text": "You are given a premise and a hypothesis. Decide how the "
+                     "hypothesis relates to the premise." + _TAIL, "with_definitions": True},
+    "minimal": {"text": "Pick the option that describes how the hypothesis relates to the "
+                "premise." + _TAIL, "with_definitions": True},
+    "snli_annotator": {"text": "The premise is the caption of a photo. Assuming the caption is "
+                       "a true description of the photo, and that both sentences are about the "
+                       "same photo, decide how the hypothesis relates to the premise." + _TAIL,
+                       "with_definitions": True},
+    "expert": {"text": "You are an expert linguistic annotator for natural language inference. "
+               "Judge carefully whether the premise entails, is neutral to, or contradicts the "
+               "hypothesis." + _TAIL, "with_definitions": True},
+    "irrelevant": {"text": "The following two lines are ingredients copied from a cooking "
+                   "recipe." + _TAIL, "with_definitions": True},     # Webson & Pavlick irrelevant control
+    "misleading": {"text": "Decide whether the two sentences below were written by the same "
+                   "person." + _TAIL, "with_definitions": True},     # Webson & Pavlick misleading control
+    # --- instruction-paraphrase axis: 5 rewrites of the definitional instruction ---
+    "def_para_1": {"text": "Given a premise and a hypothesis, determine the inferential "
+                   "relationship of the hypothesis to the premise." + _TAIL, "with_definitions": True},
+    "def_para_2": {"text": "Read the premise, then the hypothesis, and classify how the second "
+                   "follows from the first." + _TAIL, "with_definitions": True},
+    "def_para_3": {"text": "Your task is natural language inference: say whether the hypothesis "
+                   "follows from, is unrelated to, or conflicts with the premise." + _TAIL,
+                   "with_definitions": True},
+    "def_para_4": {"text": "Compare the hypothesis against the premise and label their logical "
+                   "relationship." + _TAIL, "with_definitions": True},
+    "def_para_5": {"text": "Decide what the premise lets you conclude about the hypothesis." + _TAIL,
+                   "with_definitions": True},
 }
+
+# Axis groupings (used by step2.py; kept here so the templates and their roles live together).
+INSTRUCTION_TEMPLATES = ["minimal", "definitional", "snli_annotator", "expert", "irrelevant", "misleading"]
+PARAPHRASE_TEMPLATES = ["definitional", "def_para_1", "def_para_2", "def_para_3", "def_para_4", "def_para_5"]
 
 
 @dataclass(frozen=True)

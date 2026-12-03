@@ -50,6 +50,32 @@ def option_token_ids(tok, cfg: PromptConfig) -> list[int]:
     return ids
 
 
+def option_answer_tokens(tok, cfg: PromptConfig) -> list[list[int]]:
+    """Full answer token ids for each option (display order), for SEQUENCE scoring.
+
+    Read off the chat template and truncated at the first special token, so e.g. the
+    word verbalizer scores the complete "entailment" (2 tokens) / "contradiction"
+    (3 tokens), not just its first sub-token. The answer comes before the end-of-turn
+    token in the completion, so we stop at the first special id.
+    """
+    msgs = build_messages("A dog runs in a park.", "An animal is outside.", cfg)
+    specials = set(tok.all_special_ids)
+    out = []
+    for ans in option_answers(cfg):
+        _, completion = encode_with_answer(tok, msgs, ans)
+        toks = []
+        for t in completion:
+            if t in specials:
+                break
+            toks.append(t)
+        if not toks:
+            raise ValueError(f"no non-special answer tokens for {ans!r}")
+        out.append(toks)
+    if len({tuple(t) for t in out}) != 3:
+        raise ValueError(f"two options tokenise identically: {out}")
+    return out
+
+
 def _logits_kwargs(model) -> dict:
     """Ask the model for last-position logits only (saves B x L x 150k floats)."""
     base = model.get_base_model() if hasattr(model, "get_base_model") else model
@@ -87,22 +113,50 @@ def score_encoded(model, prompts: Sequence[Sequence[int]], opt_ids: Sequence[int
     return opt - opt.logsumexp(-1, keepdim=True), mass
 
 
-def predict_scores(model, tok, items, cfg: PromptConfig, demos: Sequence = (),
-                   batch_size: int = 16, sort_by_length: bool = True, progress: bool = True) -> dict:
-    """Zero/few-shot (or LoRA) prediction by option-token scoring.
+@torch.inference_mode()
+def score_sequences(model, prompts: Sequence[Sequence[int]], options_tokens: Sequence[Sequence[int]],
+                    pad_id: int, length_normalize: bool = True):
+    """Full-answer log-prob of each option as a continuation of each prompt.
 
-    Returns lists aligned with `items`:
-      pred         predicted label id (never -1)
-      probs        [p(entailment), p(neutral), p(contradiction)], renormalised over options
-      option_mass  probability mass the model puts on the 3 option tokens (diagnostic:
-                   low mass means the model wanted to say something else first)
-      n_tokens     prompt length
+    For each option (a list of answer-token ids) we run one batched forward pass over
+    prompt+answer, gather the model's log-prob of the answer tokens by teacher forcing,
+    and sum them (optionally divided by the answer length). Returns normalised option
+    log-probs [B, n_options] (log-softmax over the options). One forward pass per option
+    (3 total) — still cheap, and it scores multi-token verbalizers correctly, unlike
+    first-token scoring.
     """
-    opt_ids = option_token_ids(tok, cfg)
-    prompts = []
-    for item in items:
-        p, h, _ = unpack(item)
-        prompts.append(encode_prompt(tok, build_messages(p, h, cfg, demos)))
+    device = next(model.parameters()).device
+    B, n_opt = len(prompts), len(options_tokens)
+    raw = torch.full((B, n_opt), float("-inf"))
+    for o, opt in enumerate(options_tokens):
+        al = len(opt)
+        seqs = [list(p) + list(opt) for p in prompts]
+        ids, att, pos = _left_pad(seqs, pad_id, device)
+        logits = model(input_ids=ids, attention_mask=att, position_ids=pos, use_cache=False).logits
+        logp = logits[:, -al - 1:-1, :].float().log_softmax(-1)      # logits at t-1 predict token t
+        idx = torch.tensor(opt, device=device).view(1, al, 1).expand(ids.size(0), al, 1)
+        g = logp.gather(-1, idx).squeeze(-1).sum(-1)                 # [B] summed answer log-prob
+        raw[:, o] = (g / al if length_normalize else g).cpu()
+    return raw - raw.logsumexp(-1, keepdim=True)                     # normalise over the options
+
+
+def predict_scores_messages(model, tok, list_of_messages, cfg: PromptConfig, method: str = "first_token",
+                            length_normalize: bool = True, batch_size: int = 16,
+                            sort_by_length: bool = True, progress: bool = True) -> dict:
+    """Score pre-built chat-message lists (one per item). Supports per-item demos.
+
+    method: "first_token" (fast, 1 forward pass; the Step-1 readout) or "sequence"
+            (full-answer length-normalised log-prob; needed for multi-token verbalizers
+            such as the label words, and the Step-2 default). For single-token answers
+            (letters) the two are equivalent.
+    """
+    if method == "first_token":
+        opt = option_token_ids(tok, cfg)
+    elif method == "sequence":
+        opt = option_answer_tokens(tok, cfg)
+    else:
+        raise ValueError(f"method must be 'first_token' or 'sequence', got {method!r}")
+    prompts = [encode_prompt(tok, m) for m in list_of_messages]
     order = sorted(range(len(prompts)), key=lambda i: len(prompts[i])) if sort_by_length \
         else list(range(len(prompts)))
     probs = [None] * len(prompts)
@@ -110,11 +164,17 @@ def predict_scores(model, tok, items, cfg: PromptConfig, demos: Sequence = (),
     it = range(0, len(order), batch_size)
     if progress:
         from tqdm.auto import tqdm
-        it = tqdm(it, desc="scoring", leave=False)
+        it = tqdm(it, desc=f"scoring ({method})", leave=False)
     for s in it:
         idx = order[s:s + batch_size]
-        lp, m = score_encoded(model, [prompts[i] for i in idx], opt_ids, tok.pad_token_id)
-        lp, m = lp.exp().cpu().tolist(), m.cpu().tolist()
+        batch = [prompts[i] for i in idx]
+        if method == "first_token":
+            lp, m = score_encoded(model, batch, opt, tok.pad_token_id)
+            m = m.cpu().tolist()
+        else:
+            lp = score_sequences(model, batch, opt, tok.pad_token_id, length_normalize)
+            m = [float("nan")] * len(idx)               # option mass not defined for sequence scoring
+        lp = lp.exp().cpu().tolist()
         for j, i in enumerate(idx):
             by_label = [0.0, 0.0, 0.0]
             for opt_pos, pr in enumerate(lp[j]):
@@ -122,7 +182,20 @@ def predict_scores(model, tok, items, cfg: PromptConfig, demos: Sequence = (),
             probs[i], mass[i] = by_label, m[j]
     preds = [max(range(3), key=lambda k: pr[k]) for pr in probs]
     return {"pred": preds, "probs": probs, "option_mass": mass,
-            "n_tokens": [len(p) for p in prompts], "prompt_config": cfg.to_dict()}
+            "n_tokens": [len(p) for p in prompts], "prompt_config": cfg.to_dict(), "method": method}
+
+
+def predict_scores(model, tok, items, cfg: PromptConfig, demos: Sequence = (),
+                   method: str = "first_token", length_normalize: bool = True,
+                   batch_size: int = 16, sort_by_length: bool = True, progress: bool = True) -> dict:
+    """Zero/few-shot (or LoRA) prediction by option scoring, with demos shared across items.
+
+    Returns lists aligned with `items`: pred (never -1), probs [E,N,C] renormalised over
+    options, option_mass (first-token only; NaN for sequence), n_tokens.
+    """
+    msgs = [build_messages(*unpack(it)[:2], cfg, demos) for it in items]
+    return predict_scores_messages(model, tok, msgs, cfg, method, length_normalize,
+                                   batch_size, sort_by_length, progress)
 
 
 # ------------------------------------------------------------------------- parsing
