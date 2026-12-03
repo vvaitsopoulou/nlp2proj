@@ -52,13 +52,19 @@ def default_dtype(device: str):
 
 
 def _dtype_kwargs(dtype) -> dict:
-    """transformers >= 4.56 takes `dtype`; older versions only know `torch_dtype`."""
+    """Version-dependent from_pretrained kwargs. transformers >= 4.56 takes `dtype` (older
+    only `torch_dtype`). transformers >= 5 defaults `use_kernels=True` for some models, which
+    pulls a prebuilt CUDA kernel from the Hub that is ABI-incompatible with vendor torch builds
+    (e.g. the vast.ai nvcr container: `undefined symbol: ...CUDAErrorLogCapture...`). Force it
+    off so the native PyTorch implementation is used -- same math, no Hub kernel."""
     import transformers
     from packaging.version import Version
 
-    if Version(transformers.__version__.split("+")[0]) >= Version("4.56.0"):
-        return {"dtype": dtype}
-    return {"torch_dtype": dtype}
+    v = Version(transformers.__version__.split("+")[0])
+    kw = {"dtype": dtype} if v >= Version("4.56.0") else {"torch_dtype": dtype}
+    if v >= Version("5.0.0"):
+        kw["use_kernels"] = False
+    return kw
 
 
 def load_tokenizer(model: str, padding_side: str = "left"):

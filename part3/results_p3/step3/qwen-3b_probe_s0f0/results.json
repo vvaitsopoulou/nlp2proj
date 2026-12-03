@@ -1,0 +1,240 @@
+{
+  "model": "qwen-3b",
+  "axis": "probe",
+  "cv_seed": 0,
+  "fold": 0,
+  "results": [
+    {
+      "label": "0.5k",
+      "model": "qwen-3b",
+      "mode": "probe",
+      "n_train": 500,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 500,
+      "accuracy": 0.80675,
+      "macro_f1": 0.807110302939907,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.342,
+        "neutral": 0.337,
+        "contradiction": 0.321,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8179824561403509,
+          "recall": 0.8496583143507973,
+          "f1": 0.8335195530726257,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.732566765578635,
+          "recall": 0.7369402985074627,
+          "f1": 0.7347470238095238,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.8726635514018691,
+          "recall": 0.8343261355174981,
+          "f1": 0.8530643319375714,
+          "support": 2686
+        }
+      },
+      "total_seconds": 55.59061908721924,
+      "trainable_params": 6147,
+      "trainable_frac": null,
+      "wall_seconds": 41.14903664588928,
+      "peak_gpu_mem_gb": 7.744651264,
+      "adapter_mb": null
+    },
+    {
+      "label": "2k",
+      "model": "qwen-3b",
+      "mode": "probe",
+      "n_train": 2000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 2000,
+      "accuracy": 0.84575,
+      "macro_f1": 0.8459683584532925,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.33175,
+        "neutral": 0.337375,
+        "contradiction": 0.330875,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8598342125094197,
+          "recall": 0.8663629460895975,
+          "f1": 0.8630862329803328,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.7839940718784735,
+          "recall": 0.7895522388059701,
+          "f1": 0.7867633389105781,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.8945976577257272,
+          "recall": 0.8816083395383469,
+          "f1": 0.8880555034689668,
+          "support": 2686
+        }
+      },
+      "total_seconds": 92.04987096786499,
+      "trainable_params": 6147,
+      "trainable_frac": null,
+      "wall_seconds": 47.95565938949585,
+      "peak_gpu_mem_gb": 7.744651264,
+      "adapter_mb": null
+    },
+    {
+      "label": "8k",
+      "model": "qwen-3b",
+      "mode": "probe",
+      "n_train": 8000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 8000,
+      "accuracy": 0.85,
+      "macro_f1": 0.8502096202776751,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.332125,
+        "neutral": 0.33725,
+        "contradiction": 0.330625,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8607452013549115,
+          "recall": 0.8682611996962795,
+          "f1": 0.8644868644868645,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.7883617494440326,
+          "recall": 0.7936567164179105,
+          "f1": 0.7910003718854592,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.9020793950850662,
+          "recall": 0.8883097542814594,
+          "f1": 0.8951416244607016,
+          "support": 2686
+        }
+      },
+      "total_seconds": 198.64120030403137,
+      "trainable_params": 6147,
+      "trainable_frac": null,
+      "wall_seconds": 76.40214371681213,
+      "peak_gpu_mem_gb": 7.744651264,
+      "adapter_mb": null
+    },
+    {
+      "label": "full",
+      "model": "qwen-3b",
+      "mode": "probe",
+      "n_train": null,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 28800,
+      "accuracy": 0.866625,
+      "macro_f1": 0.8666881050384654,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.333875,
+        "neutral": 0.334125,
+        "contradiction": 0.332,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8727068513665294,
+          "recall": 0.8849658314350797,
+          "f1": 0.8787935909519321,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.8166853722409277,
+          "recall": 0.8145522388059702,
+          "f1": 0.8156174107976836,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.9107680722891566,
+          "recall": 0.9005956813104988,
+          "f1": 0.9056533133657806,
+          "support": 2686
+        }
+      },
+      "total_seconds": 343.8882329463959,
+      "trainable_params": 6147,
+      "trainable_frac": null,
+      "wall_seconds": 175.67480564117432,
+      "peak_gpu_mem_gb": 7.8558464,
+      "adapter_mb": null
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

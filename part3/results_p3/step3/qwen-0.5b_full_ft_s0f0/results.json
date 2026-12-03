@@ -1,0 +1,240 @@
+{
+  "model": "qwen-0.5b",
+  "axis": "full_ft",
+  "cv_seed": 0,
+  "fold": 0,
+  "results": [
+    {
+      "label": "0.5k",
+      "model": "qwen-0.5b",
+      "mode": "full_ft",
+      "n_train": 500,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 500,
+      "accuracy": 0.32925,
+      "macro_f1": 0.16513071280797442,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 1.0,
+        "neutral": 0.0,
+        "contradiction": 0.0,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.32925,
+          "recall": 1.0,
+          "f1": 0.49539213842392327,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2686
+        }
+      },
+      "total_seconds": 25.768941164016724,
+      "trainable_params": 494032768,
+      "trainable_frac": 1.0,
+      "wall_seconds": 10.0562903881073,
+      "peak_gpu_mem_gb": 22.30282496,
+      "adapter_mb": 999.524444
+    },
+    {
+      "label": "2k",
+      "model": "qwen-0.5b",
+      "mode": "full_ft",
+      "n_train": 2000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 2000,
+      "accuracy": 0.334125,
+      "macro_f1": 0.17466820934094676,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.00525,
+        "neutral": 0.987375,
+        "contradiction": 0.007375,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.40476190476190477,
+          "recall": 0.006454062262718299,
+          "f1": 0.012705530642750373,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.33409292315482975,
+          "recall": 0.9847014925373134,
+          "f1": 0.49891294073163817,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.288135593220339,
+          "recall": 0.006329113924050633,
+          "f1": 0.01238615664845173,
+          "support": 2686
+        }
+      },
+      "total_seconds": 30.444432258605957,
+      "trainable_params": 494032768,
+      "trainable_frac": 1.0,
+      "wall_seconds": 17.51820707321167,
+      "peak_gpu_mem_gb": 22.30282496,
+      "adapter_mb": 999.524444
+    },
+    {
+      "label": "8k",
+      "model": "qwen-0.5b",
+      "mode": "full_ft",
+      "n_train": 8000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 8000,
+      "accuracy": 0.428,
+      "macro_f1": 0.3767681492288865,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.44425,
+        "neutral": 0.48675,
+        "contradiction": 0.069,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.449634214969049,
+          "recall": 0.6066818526955201,
+          "f1": 0.5164835164835165,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.421160760143811,
+          "recall": 0.6119402985074627,
+          "f1": 0.4989351992698509,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.33695652173913043,
+          "recall": 0.06924795234549516,
+          "f1": 0.11488573193329216,
+          "support": 2686
+        }
+      },
+      "total_seconds": 55.712767124176025,
+      "trainable_params": 494032768,
+      "trainable_frac": 1.0,
+      "wall_seconds": 41.50308132171631,
+      "peak_gpu_mem_gb": 23.67741952,
+      "adapter_mb": 999.524444
+    },
+    {
+      "label": "full",
+      "model": "qwen-0.5b",
+      "mode": "full_ft",
+      "n_train": null,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 28800,
+      "accuracy": 0.494875,
+      "macro_f1": 0.4896562371820094,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.410125,
+        "neutral": 0.264875,
+        "contradiction": 0.325,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.5281926241999391,
+          "recall": 0.6579347000759301,
+          "f1": 0.5859678782755706,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.5011798017932987,
+          "recall": 0.3962686567164179,
+          "f1": 0.4425922067097312,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.44769230769230767,
+          "recall": 0.43335815338793743,
+          "f1": 0.44040862656072643,
+          "support": 2686
+        }
+      },
+      "total_seconds": 166.93806290626526,
+      "trainable_params": 494032768,
+      "trainable_frac": 1.0,
+      "wall_seconds": 147.81303119659424,
+      "peak_gpu_mem_gb": 25.261914112,
+      "adapter_mb": 999.524444
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

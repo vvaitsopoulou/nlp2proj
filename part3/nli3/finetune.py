@@ -160,8 +160,11 @@ def _answer_metrics(option_ids):
 
 # --------------------------------------------------------------------------- train
 def train_lora(train_items, es_items, run: LoraRunConfig, prompt_cfg: PromptConfig,
-               out_dir, extra_meta: dict | None = None) -> dict:
-    from peft import LoraConfig, get_peft_model
+               out_dir, extra_meta: dict | None = None, use_lora: bool = True) -> dict:
+    """Train a LoRA adapter (use_lora=True) or do a full fine-tune of every weight
+    (use_lora=False, the small-model reference the plan calls for). Both share the same
+    data, prompt, completion-only loss and early-stopping protocol, so the only difference
+    is which parameters move -- that is what makes LoRA-vs-full a clean comparison."""
     from transformers import (AutoModelForCausalLM, EarlyStoppingCallback, Trainer,
                               TrainingArguments)
 
@@ -179,11 +182,18 @@ def train_lora(train_items, es_items, run: LoraRunConfig, prompt_cfg: PromptConf
     dtype = torch.bfloat16 if use_bf16 else torch.float32
     model = AutoModelForCausalLM.from_pretrained(resolve(run.model), **_dtype_kwargs(dtype))
     model.config.use_cache = False
-    model = get_peft_model(model, LoraConfig(
-        r=run.r, lora_alpha=run.alpha, lora_dropout=run.dropout,
-        target_modules=list(run.targets), bias="none", task_type="CAUSAL_LM"))
+    if use_lora:
+        from peft import LoraConfig, get_peft_model
+        model = get_peft_model(model, LoraConfig(
+            r=run.r, lora_alpha=run.alpha, lora_dropout=run.dropout,
+            target_modules=list(run.targets), bias="none", task_type="CAUSAL_LM"))
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     n_total = sum(p.numel() for p in model.parameters())
+
+    # Evaluate at least ~twice per epoch, so small training sizes (the 0.5k/2k trajectory
+    # points) still get early-stopping checkpoints instead of running with no eval at all.
+    steps_per_epoch = max(1, -(-len(train_feats) // (run.batch_size * run.grad_accum)))
+    eval_every = max(1, min(run.eval_steps, steps_per_epoch // 2 or 1))
 
     args = TrainingArguments(
         output_dir=str(out_dir / "checkpoints"),
@@ -192,8 +202,8 @@ def train_lora(train_items, es_items, run: LoraRunConfig, prompt_cfg: PromptConf
         gradient_accumulation_steps=run.grad_accum,
         learning_rate=run.lr, num_train_epochs=run.epochs, weight_decay=run.weight_decay,
         lr_scheduler_type=run.scheduler, warmup_steps=run.warmup_steps,
-        eval_strategy="steps", eval_steps=run.eval_steps,
-        save_strategy="steps", save_steps=run.eval_steps, save_total_limit=2,
+        eval_strategy="steps", eval_steps=eval_every,
+        save_strategy="steps", save_steps=eval_every, save_total_limit=2,
         load_best_model_at_end=True, metric_for_best_model="eval_loss", greater_is_better=False,
         logging_steps=max(1, run.eval_steps // 4), report_to="none",
         bf16=use_bf16, seed=run.seed, data_seed=run.seed,
@@ -218,6 +228,7 @@ def train_lora(train_items, es_items, run: LoraRunConfig, prompt_cfg: PromptConf
     tokens_per_epoch = sum(len(f["input_ids"]) for f in train_feats)
     epochs_done = float(trainer.state.epoch or 0.0)
     meta = {
+        "mode": "lora" if use_lora else "full_ft",
         "run_config": run.to_dict(), "prompt_config": prompt_cfg.to_dict(),
         "hf_model": resolve(run.model), "n_train_items": len(train_items), "n_es_items": len(es_items),
         "trainable_params": int(n_train), "total_params": int(n_total),
@@ -233,6 +244,75 @@ def train_lora(train_items, es_items, run: LoraRunConfig, prompt_cfg: PromptConf
     }
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, default=str))
     (out_dir / "log_history.json").write_text(json.dumps(trainer.state.log_history, indent=2))
+    return meta
+
+
+# ------------------------------------------------------------------- linear probe
+@torch.inference_mode()
+def _mean_pooled_features(model, tok, items, prompt_cfg, batch_size=16, max_len=1024):
+    """Masked-mean of the final hidden layer over each prompt (the inference prompt, with
+    the generation header, no answer). A frozen-backbone representation to probe."""
+    from .models import encode_prompt
+    from .scoring import _left_pad
+
+    device = next(model.parameters()).device
+    seqs = [encode_prompt(tok, build_messages(*unpack(it)[:2], prompt_cfg)) for it in items]
+    seqs = [s[-max_len:] for s in seqs]
+    order = sorted(range(len(seqs)), key=lambda i: len(seqs[i]))      # length-sort for tight batches
+    feats = [None] * len(seqs)
+    for b in range(0, len(order), batch_size):
+        idx = order[b:b + batch_size]
+        ids, att, _ = _left_pad([seqs[i] for i in idx], tok.pad_token_id, device)
+        hs = model(input_ids=ids, attention_mask=att, output_hidden_states=True).hidden_states[-1]
+        m = att.unsqueeze(-1).to(hs.dtype)
+        pooled = (hs * m).sum(1) / m.sum(1).clamp(min=1)              # [b, hidden]
+        for j, i in enumerate(idx):
+            feats[i] = pooled[j].float().cpu().numpy()
+    return np.stack(feats)
+
+
+def train_linear_probe(train_items, val_items, model_key, prompt_cfg: PromptConfig,
+                       out_dir, seed: int = 0, batch_size: int = 16, max_len: int = 1024,
+                       extra_meta: dict | None = None) -> dict:
+    """Reference: freeze the backbone, mean-pool its last hidden layer, fit multinomial
+    logistic regression on the labels. Isolates how linearly separable the frozen
+    representation already is -- the floor that LoRA and full fine-tuning must beat."""
+    from sklearn.linear_model import LogisticRegression
+    from transformers import AutoModelForCausalLM
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    set_all_seeds(seed)
+    cuda = torch.cuda.is_available()
+    dtype = torch.bfloat16 if (cuda and torch.cuda.is_bf16_supported()) else torch.float32
+    tok = load_tokenizer(model_key, padding_side="left")
+    model = AutoModelForCausalLM.from_pretrained(resolve(model_key), **_dtype_kwargs(dtype))
+    model = model.to("cuda" if cuda else "cpu").eval()
+
+    if cuda:
+        torch.cuda.reset_peak_memory_stats()
+    t0 = time.time()
+    Xtr = _mean_pooled_features(model, tok, train_items, prompt_cfg, batch_size, max_len)
+    Xva = _mean_pooled_features(model, tok, val_items, prompt_cfg, batch_size, max_len)
+    feat_seconds = time.time() - t0
+    ytr = np.array([unpack(it)[2] for it in train_items])
+    yva = np.array([unpack(it)[2] for it in val_items])
+
+    clf = LogisticRegression(max_iter=2000, C=1.0, random_state=seed).fit(Xtr, ytr)
+    pred = clf.predict(Xva)
+    from .evaluate import evaluate
+    metrics = evaluate(yva.tolist(), pred.tolist())
+    meta = {
+        "mode": "linear_probe", "hf_model": resolve(model_key), "feature_dim": int(Xtr.shape[1]),
+        "n_train_items": len(train_items), "n_val_items": len(val_items),
+        "trainable_params": int(clf.coef_.size + clf.intercept_.size),
+        "total_params": int(sum(p.numel() for p in model.parameters())),
+        "peak_gpu_mem_gb": torch.cuda.max_memory_allocated() / 1e9 if cuda else None,
+        "gpu": torch.cuda.get_device_name(0) if cuda else None,
+        "feat_seconds": feat_seconds, "wall_seconds": feat_seconds,
+        "metrics": metrics, "versions": versions(), **(extra_meta or {}),
+    }
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, default=str))
     return meta
 
 

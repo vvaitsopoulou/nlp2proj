@@ -1,0 +1,184 @@
+{
+  "model": "qwen-3b",
+  "axis": "epochs",
+  "cv_seed": 0,
+  "fold": 0,
+  "results": [
+    {
+      "label": "1ep",
+      "model": "qwen-3b",
+      "mode": "lora",
+      "n_train": 2000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 1.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 2000,
+      "accuracy": 0.882625,
+      "macro_f1": 0.8830008857526813,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.3375,
+        "neutral": 0.3405,
+        "contradiction": 0.322,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8833333333333333,
+          "recall": 0.9054669703872438,
+          "f1": 0.8942632170978627,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.8281938325991189,
+          "recall": 0.8417910447761194,
+          "f1": 0.8349370836417469,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.9394409937888198,
+          "recall": 0.9009679821295606,
+          "f1": 0.919802356518434,
+          "support": 2686
+        }
+      },
+      "total_seconds": 102.85366773605347,
+      "trainable_params": 3686400,
+      "trainable_frac": 0.0011931544750584315,
+      "wall_seconds": 49.15128207206726,
+      "peak_gpu_mem_gb": 24.671297024,
+      "adapter_mb": 26.215097
+    },
+    {
+      "label": "2ep",
+      "model": "qwen-3b",
+      "mode": "lora",
+      "n_train": 2000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 2.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 2000,
+      "accuracy": 0.88825,
+      "macro_f1": 0.8878117097305295,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.3425,
+        "neutral": 0.319625,
+        "contradiction": 0.337875,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8817518248175182,
+          "recall": 0.9172361427486713,
+          "f1": 0.899144026795683,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.8607743449354712,
+          "recall": 0.8212686567164179,
+          "f1": 0.8405575711285087,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.9208287088420274,
+          "recall": 0.926656738644825,
+          "f1": 0.9237335312673965,
+          "support": 2686
+        }
+      },
+      "total_seconds": 140.9986276626587,
+      "trainable_params": 3686400,
+      "trainable_frac": 0.0011931544750584315,
+      "wall_seconds": 90.52170705795288,
+      "peak_gpu_mem_gb": 24.671297024,
+      "adapter_mb": 26.215097
+    },
+    {
+      "label": "3ep",
+      "model": "qwen-3b",
+      "mode": "lora",
+      "n_train": 2000,
+      "r": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0002,
+      "epochs": 3.0,
+      "loss_mask": "completion",
+      "template": "snli_annotator",
+      "verbalizer": "letters",
+      "seed": 0,
+      "actual_n_train": 2000,
+      "accuracy": 0.885625,
+      "macro_f1": 0.8847987383142675,
+      "invalid_rate": 0.0,
+      "pred_distribution": {
+        "entailment": 0.350625,
+        "neutral": 0.309125,
+        "contradiction": 0.34025,
+        "invalid": 0.0
+      },
+      "per_class": {
+        "entailment": {
+          "precision": 0.8698752228163993,
+          "recall": 0.9263477600607442,
+          "f1": 0.8972237543666115,
+          "support": 2634
+        },
+        "neutral": {
+          "precision": 0.8693894055802669,
+          "recall": 0.8022388059701493,
+          "f1": 0.834465359984475,
+          "support": 2680
+        },
+        "contradiction": {
+          "precision": 0.9166054371785451,
+          "recall": 0.9288905435591959,
+          "f1": 0.922707100591716,
+          "support": 2686
+        }
+      },
+      "total_seconds": 175.6171646118164,
+      "trainable_params": 3686400,
+      "trainable_frac": 0.0011931544750584315,
+      "wall_seconds": 125.10720777511597,
+      "peak_gpu_mem_gb": 24.671297024,
+      "adapter_mb": 26.215097
+    }
+  ],
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}
