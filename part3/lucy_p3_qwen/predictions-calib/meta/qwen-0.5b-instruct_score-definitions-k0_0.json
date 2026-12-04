@@ -1,0 +1,35 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/snli_calib.pkl",
+  "output_path": "predictions-calib",
+  "folds": [
+   "0"
+  ],
+  "split": "validation",
+  "method": "score",
+  "instruction": "definitions",
+  "k_per_class": 0,
+  "demo_order": "fixed",
+  "demo_seed": 0,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-definitions-k0",
+ "fold": "0",
+ "instruction_text": "You are given a premise and a hypothesis.\n(A) entailment: if the premise is true, the hypothesis must also be true.\n(B) neutral: given the premise, the hypothesis may or may not be true.\n(C) contradiction: if the premise is true, the hypothesis must be false.\nAnswer with a single letter (A, B or C).",
+ "demos": [],
+ "n_examples": 1000,
+ "seconds": 1.7599461078643799,
+ "examples_per_second": 568.1992167438909,
+ "peak_gpu_memory_gb": 2.65897216
+}

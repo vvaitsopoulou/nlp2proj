@@ -1,0 +1,2402 @@
+{
+ "2": {
+  "premise": "A man selling donuts to a customer during a world exhibition event held in the city of Angeles",
+  "hypothesis": "A woman drinks her coffee in a small cafe.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.4687459468841553,
+   9.53749695327133e-05,
+   0.5311587452888489
+  ],
+  "letter_mass": 0.9986766576766968
+ },
+ "28": {
+  "premise": "Two black little boys hanging over an upside down bicycle, one examining the pedal.",
+  "hypothesis": "Children were looking at a bike.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.998883068561554,
+   0.0010321434820070863,
+   8.47234987304546e-05
+  ],
+  "letter_mass": 0.6785098314285278
+ },
+ "33": {
+  "premise": "A young boy with black hair is holding onto a gun which is secured to a vehicle which is being driven by a young man who is wearing a bright pink shirt.",
+  "hypothesis": "The bank has just been robbed.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6282679438591003,
+   0.03544445335865021,
+   0.33628761768341064
+  ],
+  "letter_mass": 0.9666541814804077
+ },
+ "67": {
+  "premise": "A man with a beard skateboarding and a boy with a blue and black backpack riding a green bike in the background.",
+  "hypothesis": "There is a kid skateboarding and a bearded man on a bike.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.9908231496810913,
+   0.0045884218998253345,
+   0.0045884218998253345
+  ],
+  "letter_mass": 0.9819442629814148
+ },
+ "79": {
+  "premise": "A small group of children are standing in a classroom and one of them has a foot in a trashcan, which also has a rope leading out of it.",
+  "hypothesis": "Some kids in a classroom play a game with a trashcan.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9274784922599792,
+   0.05929171293973923,
+   0.01322976965457201
+  ],
+  "letter_mass": 0.6903950572013855
+ },
+ "82": {
+  "premise": "A child is looking out of a door.",
+  "hypothesis": "The child is asleep.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.862922191619873,
+   0.020293984562158585,
+   0.11678384244441986
+  ],
+  "letter_mass": 0.9958627223968506
+ },
+ "127": {
+  "premise": "Two women stand on a beach and perform stretches or yoga together, facing towards the water and away from the camera.",
+  "hypothesis": "Two people are exercising outside.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9976147413253784,
+   0.0021822734270244837,
+   0.00020298303570598364
+  ],
+  "letter_mass": 0.53061842918396
+ },
+ "128": {
+  "premise": "People in a grocery store crowd around to watch a Tv, except one man who walks toward the camera.",
+  "hypothesis": "The people are crowded around a street performer.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8247095346450806,
+   0.03197745978832245,
+   0.14331302046775818
+  ],
+  "letter_mass": 0.982326090335846
+ },
+ "141": {
+  "premise": "A young blond girl dressed in pink is lying on the floor next to some brown dominoes.",
+  "hypothesis": "a girl lays next to dominos on monday",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9433068633079529,
+   0.015247135423123837,
+   0.0414460115134716
+  ],
+  "letter_mass": 0.9927099943161011
+ },
+ "151": {
+  "premise": "Three workers are trimming down trees.",
+  "hypothesis": "the workers are men",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9385940432548523,
+   0.036393240094184875,
+   0.025012683123350143
+  ],
+  "letter_mass": 0.971936821937561
+ },
+ "164": {
+  "premise": "Young man running towards a tennis court while another is waiting in the other side of the net.",
+  "hypothesis": "A young man is running to grab a tennis ball.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9186437129974365,
+   0.03561968356370926,
+   0.04573657736182213
+  ],
+  "letter_mass": 0.9806840419769287
+ },
+ "168": {
+  "premise": "A little boy wearing a blue stiped shirt has a party hat on his head and is playing in a puddle.",
+  "hypothesis": "The little boy is taking the bus to school.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5621036887168884,
+   0.0001295985421165824,
+   0.43776679039001465
+  ],
+  "letter_mass": 0.9988206028938293
+ },
+ "183": {
+  "premise": "A woman in black clothing runs down the street barefoot next to two people on bicycles and a female runner.",
+  "hypothesis": "The woman is outdoors.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9944408535957336,
+   0.004064052831381559,
+   0.0014950813492760062
+  ],
+  "letter_mass": 0.8167936205863953
+ },
+ "186": {
+  "premise": "A person dressed in red and black outside a cracked wall.",
+  "hypothesis": "A person in red and black near a wall.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9947178959846497,
+   0.0035875127650797367,
+   0.0016946211690083146
+  ],
+  "letter_mass": 0.9889651536941528
+ },
+ "187": {
+  "premise": "Two brown-haired men wearing short-sleeved shirts and shorts are climbing stairs.",
+  "hypothesis": "The men are together.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9904078841209412,
+   0.008568706922233105,
+   0.001023386139422655
+  ],
+  "letter_mass": 0.8179321885108948
+ },
+ "191": {
+  "premise": "A young man in black pants and a gray shirt holds a skateboard with colorful decals upright while sitting on a gray stone block.",
+  "hypothesis": "The guy is taking a break from the skateboarding competition.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.515429675579071,
+   0.13032104074954987,
+   0.35424932837486267
+  ],
+  "letter_mass": 0.9798377752304077
+ },
+ "194": {
+  "premise": "A man in yellow, white, and blue bicycle clothing and helmet grimaces as he rides his bicycle.",
+  "hypothesis": "A man is racing on his bike.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7732714414596558,
+   0.1343744397163391,
+   0.09235410392284393
+  ],
+  "letter_mass": 0.9363850355148315
+ },
+ "202": {
+  "premise": "A girl with a purple sweater and a green headband is doing classwork in a classroom.",
+  "hypothesis": "A girl is doing work in a classroom.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9991672039031982,
+   0.0007095829350873828,
+   0.00012330702156759799
+  ],
+  "letter_mass": 0.866477370262146
+ },
+ "206": {
+  "premise": "Three people are kayaking in dark waters.",
+  "hypothesis": "A couple and a guide are whitewater rafting.",
+  "label": 1,
+  "predicted_label": 2,
+  "probs": [
+   0.34850290417671204,
+   0.00040805491153150797,
+   0.6510891318321228
+  ],
+  "letter_mass": 0.9990992546081543
+ },
+ "223": {
+  "premise": "A group of people standing in front of a club.",
+  "hypothesis": "A group of people are waiting to enter the club.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.5912346243858337,
+   0.40634921193122864,
+   0.0024162407498806715
+  ],
+  "letter_mass": 0.9359580278396606
+ },
+ "236": {
+  "premise": "A man with a gray shirt is rehearsing in front of a empty drum set.",
+  "hypothesis": "A man practices in front of a drum set.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9978436231613159,
+   0.0019262913847342134,
+   0.0002300626947544515
+  ],
+  "letter_mass": 0.932117760181427
+ },
+ "239": {
+  "premise": "Here is a picture of someone doing diagnostics on a vehicle in the dark.",
+  "hypothesis": "They are driving the vehicle over a bridge.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8511038422584534,
+   0.000996540067717433,
+   0.14789965748786926
+  ],
+  "letter_mass": 0.9986447691917419
+ },
+ "255": {
+  "premise": "A football coach guiding one of his players on what he should do.",
+  "hypothesis": "The player already knew what he was doing.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.9240064024925232,
+   0.016923772171139717,
+   0.05906975269317627
+  ],
+  "letter_mass": 0.9950482249259949
+ },
+ "266": {
+  "premise": "Someone holding a bag of oranges walking outside.",
+  "hypothesis": "Someone is holding oranges and walking",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9971936941146851,
+   0.002181352348998189,
+   0.0006249679136089981
+  ],
+  "letter_mass": 0.8350852727890015
+ },
+ "285": {
+  "premise": "A woman sits in a chair under a tree and plays an acoustic guitar.",
+  "hypothesis": "A woman plays an acoustic guitar under a tree.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9992340803146362,
+   0.0006262466195039451,
+   0.00013973453314974904
+  ],
+  "letter_mass": 0.9624800682067871
+ },
+ "286": {
+  "premise": "A boat docked on a river.",
+  "hypothesis": "The boat is a fishing boat.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8214089870452881,
+   0.06742535531520844,
+   0.1111656129360199
+  ],
+  "letter_mass": 0.9846146702766418
+ },
+ "291": {
+  "premise": "A man plays mini-gold on the SportsCenter set while two others observe.",
+  "hypothesis": "Two goldfish are riding bikes in a giant pile of mashed potatoes.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.3207482397556305,
+   0.0002277871681144461,
+   0.6790239810943604
+  ],
+  "letter_mass": 0.9990794658660889
+ },
+ "300": {
+  "premise": "A band is playing on a stage while a lady sings.",
+  "hypothesis": "The band's lead singer performs.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9940775632858276,
+   0.004603492561727762,
+   0.001318922615610063
+  ],
+  "letter_mass": 0.8934178352355957
+ },
+ "306": {
+  "premise": "At a convention, a man takes a phone call behind the booth where he is selling things while others examine his merchandise.",
+  "hypothesis": "The man is taking an order on the phone.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8305845856666565,
+   0.025081481784582138,
+   0.14433394372463226
+  ],
+  "letter_mass": 0.9823364615440369
+ },
+ "349": {
+  "premise": "A little girl in a blue dress and white shoes is sitting on her red toy tractor, in a dirt road near a fence.",
+  "hypothesis": "The girl is bored.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6286793947219849,
+   0.109248086810112,
+   0.2620725631713867
+  ],
+  "letter_mass": 0.9739729166030884
+ },
+ "376": {
+  "premise": "Four men in red vests with crosses on them ski on a mountain.",
+  "hypothesis": "The friends are sitting in a coffee shop.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7309353351593018,
+   0.00016852434782776982,
+   0.26889610290527344
+  ],
+  "letter_mass": 0.9995177984237671
+ },
+ "382": {
+  "premise": "An old woman in a sunlit room winds rough yarn into balls, the finished yarn balls placed in a pile to her right.",
+  "hypothesis": "A woman winds yarn into a balls next to a pile of balls",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.995028555393219,
+   0.002794830594211817,
+   0.002176616108044982
+  ],
+  "letter_mass": 0.9769332408905029
+ },
+ "387": {
+  "premise": "Many people are listening to a concert, and TV crew is recording the audience reaction.",
+  "hypothesis": "People are enjoying a rock concert.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8278200626373291,
+   0.1438535451889038,
+   0.02832644432783127
+  ],
+  "letter_mass": 0.8363087177276611
+ },
+ "389": {
+  "premise": "A man in a park holding a ball.",
+  "hypothesis": "A man is taking a nap in bed.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6791284084320068,
+   7.396304863505065e-05,
+   0.32079756259918213
+  ],
+  "letter_mass": 0.9994897842407227
+ },
+ "391": {
+  "premise": "An older man with large patches on his jeans looks on as a young man swings an axe downward toward a tree stump.",
+  "hypothesis": "Two men are indoors playing checkers.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.3485858142375946,
+   0.00017014305922202766,
+   0.651244044303894
+  ],
+  "letter_mass": 0.9993104338645935
+ },
+ "416": {
+  "premise": "The guys in white shirts horse around near a park.",
+  "hypothesis": "Two guys both wearing long sleeve white shirts flirt with each other.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.743022620677948,
+   0.18786554038524628,
+   0.06911186873912811
+  ],
+  "letter_mass": 0.9618875980377197
+ },
+ "418": {
+  "premise": "A man is on the back of his friend.",
+  "hypothesis": "A man is holding his friend.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.991805911064148,
+   0.00757253123447299,
+   0.000621591170784086
+  ],
+  "letter_mass": 0.8178357481956482
+ },
+ "440": {
+  "premise": "Two bikers a riding along a street in a marathon as the passersby clap for them.",
+  "hypothesis": "A biker forgets to sign up for the race.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8170368671417236,
+   0.0006574965082108974,
+   0.18230557441711426
+  ],
+  "letter_mass": 0.9994670152664185
+ },
+ "447": {
+  "premise": "these two ladies are reading a sign while shading themselves from the sun with their umbrellas.",
+  "hypothesis": "Two ladies out in the daytime",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.938907265663147,
+   0.05296952649950981,
+   0.008123139850795269
+  ],
+  "letter_mass": 0.713290810585022
+ },
+ "451": {
+  "premise": "A young woman dressed as a princess is waving to others from inside a ride where the carriage is a large replica of the Disney character, Dumbo.",
+  "hypothesis": "The young woman is sleeping in bed.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.866972029209137,
+   7.35350331524387e-05,
+   0.1329544484615326
+  ],
+  "letter_mass": 0.9993663430213928
+ },
+ "454": {
+  "premise": "Three young men are watching a tennis match on a large screen outdoors.",
+  "hypothesis": "Young men watch a tennis match on a screen outdoors.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.999332845211029,
+   0.00048776966286823153,
+   0.0001794404088286683
+  ],
+  "letter_mass": 0.9624460935592651
+ },
+ "482": {
+  "premise": "A white and blue car is on the street.",
+  "hypothesis": "A car is driving off a cliff.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7305067181587219,
+   0.0007548308349214494,
+   0.26873841881752014
+  ],
+  "letter_mass": 0.9991766214370728
+ },
+ "488": {
+  "premise": "An orange car is driving across a steel bridge in a city.",
+  "hypothesis": "A car is driving on the highway towards the country-side.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5834515690803528,
+   0.015548457391560078,
+   0.4010000228881836
+  ],
+  "letter_mass": 0.9990189075469971
+ },
+ "495": {
+  "premise": "A brunette baby wearing a red and gray striped shirt, jeans, and a bib with fruit characters on it is sitting on a decorative blanket.",
+  "hypothesis": "Fruit characters decorate this child's bib",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9914060831069946,
+   0.0075694783590734005,
+   0.0010244175791740417
+  ],
+  "letter_mass": 0.9150611162185669
+ },
+ "497": {
+  "premise": "A person is climbing a cliff wall that overlooks water.",
+  "hypothesis": "A man is climbing.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9886236190795898,
+   0.009692125953733921,
+   0.001684239017777145
+  ],
+  "letter_mass": 0.8524264693260193
+ },
+ "499": {
+  "premise": "An infant is in a crib and crying.",
+  "hypothesis": "A baby is crying for it's mother.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.895814061164856,
+   0.03065307065844536,
+   0.07353289425373077
+  ],
+  "letter_mass": 0.9898532032966614
+ },
+ "513": {
+  "premise": "4 people are lying down stacked on top of one another on a white sheet placed on the ground.",
+  "hypothesis": "4 people are lying down together on a white sheet.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9985371828079224,
+   0.0009105480276048183,
+   0.0005522752762772143
+  ],
+  "letter_mass": 0.9737705588340759
+ },
+ "530": {
+  "premise": "A little girl wearing a pink, yellow and white bathing suit, gets wet from a splash of water.",
+  "hypothesis": "A girl gets wet from a splash of water by her brother.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7955915927886963,
+   0.0032514010090380907,
+   0.20115706324577332
+  ],
+  "letter_mass": 0.9979466795921326
+ },
+ "532": {
+  "premise": "A little girl wearing a pink, yellow and white bathing suit, gets wet from a splash of water.",
+  "hypothesis": "A girl gets wet from a splash of water.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9997690320014954,
+   0.00017951872723642737,
+   5.143298039911315e-05
+  ],
+  "letter_mass": 0.9322291016578674
+ },
+ "533": {
+  "premise": "A young man standing on a plank of wood and using a large saw to cut it.",
+  "hypothesis": "A young man is making a fence.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7958956360816956,
+   0.0028704479336738586,
+   0.20123393833637238
+  ],
+  "letter_mass": 0.9908046126365662
+ },
+ "555": {
+  "premise": "A man performs a jumping trick on a skateboard and creates a shadow on the wall behind him.",
+  "hypothesis": "A funny person doing a trick",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9503302574157715,
+   0.04731415584683418,
+   0.0023556333035230637
+  ],
+  "letter_mass": 0.8028382062911987
+ },
+ "563": {
+  "premise": "Two oriental lizards are fighting for dominance in a small pond",
+  "hypothesis": "Two oriental snakes are fighting for dominance in a small pond",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8579767942428589,
+   0.025908654555678368,
+   0.1161145269870758
+  ],
+  "letter_mass": 0.983702540397644
+ },
+ "564": {
+  "premise": "A group of people standing in the street.",
+  "hypothesis": "A group of people in the street.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.998588502407074,
+   0.0010318391723558307,
+   0.0003795924421865493
+  ],
+  "letter_mass": 0.9463606476783752
+ },
+ "577": {
+  "premise": "Two dogs, one lying down, play in a yard.",
+  "hypothesis": "They are enjoying the day.",
+  "label": 1,
+  "predicted_label": 1,
+  "probs": [
+   0.28941115736961365,
+   0.694261372089386,
+   0.016327466815710068
+  ],
+  "letter_mass": 0.7065109014511108
+ },
+ "589": {
+  "premise": "A woman runs along a rocky shore.",
+  "hypothesis": "A woman is running.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9994112253189087,
+   0.00043048892985098064,
+   0.0001583680132171139
+  ],
+  "letter_mass": 0.8666254281997681
+ },
+ "594": {
+  "premise": "A man in a red hat and blue jacket in a protest is holding up a tablet that talks about God and judgement.",
+  "hypothesis": "The man is holding something up.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9993689656257629,
+   0.00033525092294439673,
+   0.0002958579279948026
+  ],
+  "letter_mass": 0.816750705242157
+ },
+ "596": {
+  "premise": "A woman is sitting in a chair filling out some paperwork.",
+  "hypothesis": "A woman looks over some forms.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9968655705451965,
+   0.00279999035410583,
+   0.0003344113065395504
+  ],
+  "letter_mass": 0.8517867922782898
+ },
+ "617": {
+  "premise": "A cyclist rides down a rocky mountain.",
+  "hypothesis": "The mountain is on Mars.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7309498190879822,
+   0.0001487251720391214,
+   0.26890143752098083
+  ],
+  "letter_mass": 0.9992628693580627
+ },
+ "621": {
+  "premise": "A man with a black hat, a pair of glasses, and a long white beard sits next to a painting of himself.",
+  "hypothesis": "The man did a self portrait of himself.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9923330545425415,
+   0.00520728575065732,
+   0.0024597477167844772
+  ],
+  "letter_mass": 0.7775712013244629
+ },
+ "635": {
+  "premise": "Children use crayons to color sheets of paper.",
+  "hypothesis": "Kids color paper with crayon.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9975873231887817,
+   0.0019257966196164489,
+   0.00048691764823161066
+  ],
+  "letter_mass": 0.9322599172592163
+ },
+ "647": {
+  "premise": "A girl wearing a red shirt and jeans is sitting in a rocking chair at a cluttered desk, while another girl wearing a black t-shirt and jogging pants is sitting on the floor writing on a piece of paper with other papers arranged around her.",
+  "hypothesis": "two girls in a room",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9816007614135742,
+   0.010904599912464619,
+   0.007494613993912935
+  ],
+  "letter_mass": 0.6517432928085327
+ },
+ "649": {
+  "premise": "A woman in a white skirt and training bra dances over a pile of leaves as a crowd of spectators looks on.",
+  "hypothesis": "A group of people look at a woman.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9968031644821167,
+   0.0016981738153845072,
+   0.0014986329479143023
+  ],
+  "letter_mass": 0.9042256474494934
+ },
+ "655": {
+  "premise": "A person wearing a striped shirt, headphones, and a headscarf watches a street with a large truck driving through.",
+  "hypothesis": "A large truck drives down a street while a person in a striped shirt watches.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9977912902832031,
+   0.0015001185238361359,
+   0.0007086058030836284
+  ],
+  "letter_mass": 0.9795287847518921
+ },
+ "664": {
+  "premise": "An older man wearing glasses, striped shirt and green jacket carries a bouquet of flowers down a street.",
+  "hypothesis": "An old man with perfect eyesight runs naked down a hallway.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.777204155921936,
+   0.00012315680214669555,
+   0.2226727306842804
+  ],
+  "letter_mass": 0.9992555379867554
+ },
+ "666": {
+  "premise": "These two dogs are outside, with one on the ground and one jumping in the air to get a ball.",
+  "hypothesis": "Two little dogs are going for a walk.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.9835985898971558,
+   0.012381679378449917,
+   0.0040197428315877914
+  ],
+  "letter_mass": 0.7562047243118286
+ },
+ "676": {
+  "premise": "A old woman is holding shopping bags on a busy city street.",
+  "hypothesis": "A woman with her groceries on the moon",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.4999050199985504,
+   0.00019002838234882802,
+   0.4999050199985504
+  ],
+  "letter_mass": 0.9988752603530884
+ },
+ "681": {
+  "premise": "Two dogs playing in the snow.",
+  "hypothesis": "There are two dogs playing together in the snow.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9950581789016724,
+   0.004608033690601587,
+   0.00033380481181666255
+  ],
+  "letter_mass": 0.8806750774383545
+ },
+ "682": {
+  "premise": "A toddler in a denim hats plays in a tire.",
+  "hypothesis": "A toddler playing in a tire outside.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9719716310501099,
+   0.025902166962623596,
+   0.002126179402694106
+  ],
+  "letter_mass": 0.9585089683532715
+ },
+ "686": {
+  "premise": "Men and women in swimsuits hangout on rocks above water.",
+  "hypothesis": "The bathing suits are blue.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7856768369674683,
+   0.09383571892976761,
+   0.12048745900392532
+  ],
+  "letter_mass": 0.9551472663879395
+ },
+ "724": {
+  "premise": "Man in white shirt and blue jeans looking to the side while walking down a busy sidewalk.",
+  "hypothesis": "A man is approaching another man.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.883557140827179,
+   0.08218361437320709,
+   0.03425922617316246
+  ],
+  "letter_mass": 0.9217183589935303
+ },
+ "731": {
+  "premise": "Group of people stand near a fence watching a plane fly over them",
+  "hypothesis": "The people are watching a plane show",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8756005764007568,
+   0.11849967390298843,
+   0.0058997501619160175
+  ],
+  "letter_mass": 0.7929397821426392
+ },
+ "733": {
+  "premise": "Three individuals are wearing tight blue nylon suits with one instructor in all black with a ponytail assisting them with putting on harnesses.",
+  "hypothesis": "Three individuals are wearing tight blue nylon suits.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.999442994594574,
+   0.000261113018495962,
+   0.0002958798431791365
+  ],
+  "letter_mass": 0.923662543296814
+ },
+ "761": {
+  "premise": "A middle-aged man in a gray t-shirt and brown pants sitting on his bed reading a flyer-like paper.",
+  "hypothesis": "A man is sitting on his bed reading.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9998148083686829,
+   0.00013981573283672333,
+   4.53915235993918e-05
+  ],
+  "letter_mass": 0.86668461561203
+ },
+ "788": {
+  "premise": "A small girl is unwrapping a green present with toys strewn around.",
+  "hypothesis": "A girl is surrounded by toys",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9972721934318542,
+   0.0019251882331445813,
+   0.0008025378920137882
+  ],
+  "letter_mass": 0.8350755572319031
+ },
+ "801": {
+  "premise": "A man in a green Celtics hat and a woman wearing a black sweater display identical tattoos on their right wrists.",
+  "hypothesis": "A man and woman display identical tattoos",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9984638690948486,
+   0.0009104812052100897,
+   0.0006257639033719897
+  ],
+  "letter_mass": 0.8663448691368103
+ },
+ "816": {
+  "premise": "The man in the blue pants is doing a trick with his skateboard.",
+  "hypothesis": "A man rides a skateboard.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9934700727462769,
+   0.005907388869673014,
+   0.0006226341938599944
+  ],
+  "letter_mass": 0.6509865522384644
+ },
+ "829": {
+  "premise": "Man with short hair moves wooden structure.",
+  "hypothesis": "The man moves the wooden post.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9738498330116272,
+   0.013891221024096012,
+   0.01225895993411541
+  ],
+  "letter_mass": 0.9584493041038513
+ },
+ "858": {
+  "premise": "A man with a blue shirt and red scarf on his head holds a piece of fruit in front of a wood container full of fruit while a boy bicycles behind him.",
+  "hypothesis": "A boy bicycles behind his father.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7892241477966309,
+   0.03467608988285065,
+   0.1760997176170349
+  ],
+  "letter_mass": 0.9806411266326904
+ },
+ "861": {
+  "premise": "The brown German shepherd dog is playing with a stick.",
+  "hypothesis": "The dog is playing with a stick on the beach.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.5756799578666687,
+   0.028661416843533516,
+   0.3956586718559265
+  ],
+  "letter_mass": 0.9943780303001404
+ },
+ "889": {
+  "premise": "Beautiful red car among many at a car show full of excited car enthusiasts held on a tree lined street.",
+  "hypothesis": "The car enthusiasts were all men.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8931254744529724,
+   0.012739750556647778,
+   0.09413473308086395
+  ],
+  "letter_mass": 0.9921108484268188
+ },
+ "906": {
+  "premise": "A Man in a blue shirt and jeans is walking across the street.",
+  "hypothesis": "A woman is running on a dirt track.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.26891717314720154,
+   9.021165169542655e-05,
+   0.7309926152229309
+  ],
+  "letter_mass": 0.9995600581169128
+ },
+ "911": {
+  "premise": "Two women are wet while holding hands with a long building and buses in the background.",
+  "hypothesis": "Dogs are eating ice cream.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5621197819709778,
+   0.00010093433957081288,
+   0.43777933716773987
+  ],
+  "letter_mass": 0.9991888999938965
+ },
+ "917": {
+  "premise": "Two men, one with a black shirt and the other with a white shirt, are kicking each other without making contact.",
+  "hypothesis": "Two men are fighting over a girl",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6767666935920715,
+   0.0035513457842171192,
+   0.31968194246292114
+  ],
+  "letter_mass": 0.9970545768737793
+ },
+ "922": {
+  "premise": "A batsman is about to swing for a baseball whilst the catcher and referee wait behind him.",
+  "hypothesis": "Men are playing professional cricket",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5603052377700806,
+   0.23356996476650238,
+   0.20612479746341705
+  ],
+  "letter_mass": 0.7886470556259155
+ },
+ "966": {
+  "premise": "Two women both dressed in white tops and dark-colored shorts are standing in front of some motorcycles on a city street",
+  "hypothesis": "One woman and one man stand in front of a new car while wearing green sweaters.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5582261085510254,
+   0.007027029525488615,
+   0.4347469210624695
+  ],
+  "letter_mass": 0.9982427954673767
+ },
+ "975": {
+  "premise": "A person with a yellow hat holding a fishing pole in the grass by water",
+  "hypothesis": "A person is in the grass holding a fishing pole and wearing a yellow hat.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9983798265457153,
+   0.0013246308080852032,
+   0.0002955651143565774
+  ],
+  "letter_mass": 0.9666939973831177
+ },
+ "976": {
+  "premise": "A worker in a striped orange, gray, and white t-shirt hovers over a stand that is displaying different kinds of flat bread.",
+  "hypothesis": "A butcher stands over his freshly cut meat.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5290635824203491,
+   0.004039450082927942,
+   0.46689698100090027
+  ],
+  "letter_mass": 0.996473491191864
+ },
+ "995": {
+  "premise": "A boy in an innertube in the pool splashing and smiling.",
+  "hypothesis": "A boy gets a sunburn.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8564437031745911,
+   0.012216512113809586,
+   0.1313398778438568
+  ],
+  "letter_mass": 0.9858275651931763
+ },
+ "996": {
+  "premise": "a shepherd breed dog running on the beach",
+  "hypothesis": "A dog is at home sleeping",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8806577920913696,
+   0.00015813109348528087,
+   0.11918406933546066
+  ],
+  "letter_mass": 0.9997318387031555
+ },
+ "1002": {
+  "premise": "Three people getting out a van.",
+  "hypothesis": "Three people get into their van.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.9767546057701111,
+   0.00745761301368475,
+   0.015787767246365547
+  ],
+  "letter_mass": 0.9798938035964966
+ },
+ "1008": {
+  "premise": "A man standing on a boat in a yellow jumpsuit helping another man in a yellow jumpsuit climb up a ladder on a bigger ship.",
+  "hypothesis": "Two men dressed in yellow on a boat.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9973316192626953,
+   0.0021816540975123644,
+   0.0004867928510066122
+  ],
+  "letter_mass": 0.8514611124992371
+ },
+ "1010": {
+  "premise": "A drummer plays the drums, while wearing a black dress shirt, and black and gray striped tie.",
+  "hypothesis": "A band plays loud rock music with a heavy drum solo.",
+  "label": 1,
+  "predicted_label": 2,
+  "probs": [
+   0.392155259847641,
+   0.1634746491909027,
+   0.4443701505661011
+  ],
+  "letter_mass": 0.9821391105651855
+ },
+ "1033": {
+  "premise": "A woman in a brown shirt and a man in a hat cross the street.",
+  "hypothesis": "A man and woman are walking in the street.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.992605447769165,
+   0.005902247503399849,
+   0.0014923219569027424
+  ],
+  "letter_mass": 0.9324057102203369
+ },
+ "1040": {
+  "premise": "Woman with a basket of candy in her hand.",
+  "hypothesis": "The candy is for Easter.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8094282150268555,
+   0.12412981688976288,
+   0.06644191592931747
+  ],
+  "letter_mass": 0.9717915058135986
+ },
+ "1047": {
+  "premise": "People are pulling a big green tractor.",
+  "hypothesis": "The tractor got stuck and the people are pulling it out of the mud.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.4321405291557312,
+   0.33655139803886414,
+   0.23130816221237183
+  ],
+  "letter_mass": 0.9928033947944641
+ },
+ "1067": {
+  "premise": "Street vendors sell various wards, including pineapples and soccer balls.",
+  "hypothesis": "Street vendors are at an open air market.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9537595510482788,
+   0.03263585641980171,
+   0.013604648411273956
+  ],
+  "letter_mass": 0.9259354472160339
+ },
+ "1068": {
+  "premise": "A man cutting a Woman's hair.",
+  "hypothesis": "A guy cooking a grilled cheese.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.77716064453125,
+   0.00017918203957378864,
+   0.22266025841236115
+  ],
+  "letter_mass": 0.9980946779251099
+ },
+ "1074": {
+  "premise": "Several men in front of a white building.",
+  "hypothesis": "Several people in front of a gray building.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8305845856666565,
+   0.025081481784582138,
+   0.14433394372463226
+  ],
+  "letter_mass": 0.9954131245613098
+ },
+ "1090": {
+  "premise": "A group of three people climb a path of wooden stairs up a rocky hill.",
+  "hypothesis": "The people are hiking.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8464469313621521,
+   0.14709040522575378,
+   0.0064627015963196754
+  ],
+  "letter_mass": 0.4057115912437439
+ },
+ "1106": {
+  "premise": "Two men are addressing a group of onlookers behind a row of houses.",
+  "hypothesis": "The two men are speaking.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9983901977539062,
+   0.0015010188799351454,
+   0.00010873345308937132
+  ],
+  "letter_mass": 0.7769104838371277
+ },
+ "1107": {
+  "premise": "Young people sit in plastic chairs arranged around a set of stairs in a covered concrete area, wearing swim clothes, resting, and waiting.",
+  "hypothesis": "People are wearing swim clothes, waiting for the sun to come out.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8866381645202637,
+   0.05668088048696518,
+   0.05668088048696518
+  ],
+  "letter_mass": 0.9885478019714355
+ },
+ "1112": {
+  "premise": "A man in a t-shirt is stirring something in a pot which is on a counter near a microwave oven.",
+  "hypothesis": "A man is stirring something near a microwave",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9978702068328857,
+   0.0016999916406348348,
+   0.0004298251587897539
+  ],
+  "letter_mass": 0.932072103023529
+ },
+ "1120": {
+  "premise": "Two boys wearing colorful winter hats and dark coats are riding bikes and smiling at each other.",
+  "hypothesis": "They are riding their bikes for fun.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8503679633140564,
+   0.14777180552482605,
+   0.001860172487795353
+  ],
+  "letter_mass": 0.731003999710083
+ },
+ "1121": {
+  "premise": "A man doing a trick in the air on his bike.",
+  "hypothesis": "The man is on his bike.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9996292591094971,
+   0.000295934994937852,
+   7.482408545911312e-05
+  ],
+  "letter_mass": 0.8173525333404541
+ },
+ "1123": {
+  "premise": "Beautiful young dancer performing dressed in white and silver performs an acrobatic, ballet, hula-hoop, dance routine while 4 female observers look on.",
+  "hypothesis": "The young dancers are performing in front of an empty crowd.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8193837404251099,
+   0.01927005872130394,
+   0.1613462120294571
+  ],
+  "letter_mass": 0.9892951250076294
+ },
+ "1128": {
+  "premise": "toddlers playing with toys.",
+  "hypothesis": "The toddler is alone and asleep in his bed.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6788076758384705,
+   0.0005462589324451983,
+   0.3206460475921631
+  ],
+  "letter_mass": 0.9996331334114075
+ },
+ "1131": {
+  "premise": "A young women carrying some wooden cases, walking down the street and passing a street performer.",
+  "hypothesis": "A tall person carrying cases",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9426250457763672,
+   0.03225485607981682,
+   0.02512010745704174
+  ],
+  "letter_mass": 0.9747665524482727
+ },
+ "1146": {
+  "premise": "A group of people are taking a fun train ride.",
+  "hypothesis": "People ride the train into the city.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9195862412452698,
+   0.05878717824816704,
+   0.02162659540772438
+  ],
+  "letter_mass": 0.935943067073822
+ },
+ "1162": {
+  "premise": "A man wearing a blue sweatshirt and a white hard hat is working on a construction project.",
+  "hypothesis": "The man is probably cold.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6442480087280273,
+   0.2685624957084656,
+   0.08718950301408768
+  ],
+  "letter_mass": 0.9205124378204346
+ },
+ "1178": {
+  "premise": "Two men are trying to kick each other.",
+  "hypothesis": "Two men are having a brawl.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8879783749580383,
+   0.09359222650527954,
+   0.018429407849907875
+  ],
+  "letter_mass": 0.9011812806129456
+ },
+ "1187": {
+  "premise": "Two teen girls relax on a black futon.",
+  "hypothesis": "Two young girls are waiting for their mom to get ready.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6818263530731201,
+   0.03394613415002823,
+   0.28422752022743225
+  ],
+  "letter_mass": 0.9949498176574707
+ },
+ "1194": {
+  "premise": "On a sunny day, in a lush, green field, one small girl inspects a rock while her friend goes off in another direction.",
+  "hypothesis": "A girl sleeps",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.705384373664856,
+   0.0005676461150869727,
+   0.2940479516983032
+  ],
+  "letter_mass": 0.9973050355911255
+ },
+ "1202": {
+  "premise": "Woman is playing with a young girl, by holding her upside down.",
+  "hypothesis": "Woman is holding a toddler upside down by the ankles.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7637927532196045,
+   0.04309023916721344,
+   0.19311703741550446
+  ],
+  "letter_mass": 0.9976464509963989
+ },
+ "1203": {
+  "premise": "Woman is playing with a young girl, by holding her upside down.",
+  "hypothesis": "Woman is cooking dinner.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7770702838897705,
+   0.00029538702801801264,
+   0.22263436019420624
+  ],
+  "letter_mass": 0.9960160255432129
+ },
+ "1207": {
+  "premise": "Children standing and climbing near a fountain.",
+  "hypothesis": "Children running around playing tag.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7293614745140076,
+   0.0023213978856801987,
+   0.2683171331882477
+  ],
+  "letter_mass": 0.9950720071792603
+ },
+ "1221": {
+  "premise": "Military troops are gathered together and some are using tongs to turn over a variety of food on grill racks over coals.",
+  "hypothesis": "A boy is walking around",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6752110719680786,
+   0.005841720849275589,
+   0.3189471662044525
+  ],
+  "letter_mass": 0.9920123219490051
+ },
+ "1232": {
+  "premise": "Big hairy dog chews on a bone while lying on a furry toy.",
+  "hypothesis": "The dog is laying on a pointy object",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.901929497718811,
+   0.024035606533288956,
+   0.07403487712144852
+  ],
+  "letter_mass": 0.988408088684082
+ },
+ "1235": {
+  "premise": "A woman in glittery face-paint and a sequined cap parades with several similarly-dressed individuals in shades of orange and brown.",
+  "hypothesis": "The woman has blond hair.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7727140188217163,
+   0.0058997441083192825,
+   0.22138628363609314
+  ],
+  "letter_mass": 0.993854820728302
+ },
+ "1251": {
+  "premise": "The little boy in jean shorts kicks the soccer ball.",
+  "hypothesis": "A little boy is kicking a ball.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9982689619064331,
+   0.0015008366899564862,
+   0.00023016076011117548
+  ],
+  "letter_mass": 0.776656448841095
+ },
+ "1253": {
+  "premise": "A male child with blond-hair, green eyes, and a sticky looking mouth wearing a multicolored t-shirt has his hand wrapped around a popsicle stick and is chewing and has it inserted into his mouth where you can see 4 bright white teeth on the bottom row.",
+  "hypothesis": "A funny person in a shirt",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7652807235717773,
+   0.11735960841178894,
+   0.11735960841178894
+  ],
+  "letter_mass": 0.8282594084739685
+ },
+ "1254": {
+  "premise": "A Asian women does her hair",
+  "hypothesis": "Asian woman is coloring her hair",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.94139564037323,
+   0.04136203974485397,
+   0.01724226213991642
+  ],
+  "letter_mass": 0.942147970199585
+ },
+ "1266": {
+  "premise": "A man in a blue shirt climbs a rock while people behind him in red shirts watch.",
+  "hypothesis": "A man climbs rocks while other watch him.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9990308284759521,
+   0.0009109982056543231,
+   5.823816536576487e-05
+  ],
+  "letter_mass": 0.914607584476471
+ },
+ "1280": {
+  "premise": "A woman is riding a horse along a track.",
+  "hypothesis": "A woman is riding a horse.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9993243217468262,
+   0.0003798721299972385,
+   0.00029584471485577524
+  ],
+  "letter_mass": 0.8930133581161499
+ },
+ "1290": {
+  "premise": "A man carrying a hard hat is running down the street.",
+  "hypothesis": "A man is performing in a parade with dogs.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.3484106659889221,
+   0.0006725907442159951,
+   0.6509167551994324
+  ],
+  "letter_mass": 0.9981029629707336
+ },
+ "1311": {
+  "premise": "Two blond people are sitting in a park having a conversation.",
+  "hypothesis": "Two people are sitting in a city park.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8247095346450806,
+   0.03197745978832245,
+   0.14331302046775818
+  ],
+  "letter_mass": 0.99049973487854
+ },
+ "1313": {
+  "premise": "A man dressed all in white throws the first pitch at a baseball game.",
+  "hypothesis": "A Senator starts a baseball game.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7727140188217163,
+   0.0058997441083192825,
+   0.22138628363609314
+  ],
+  "letter_mass": 0.9937313199043274
+ },
+ "1344": {
+  "premise": "A child wearing a green t-shirt takes his first steps across a playground bridge.",
+  "hypothesis": "A child holding playset railing to support himself.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7446193099021912,
+   0.013638178817927837,
+   0.24174249172210693
+  ],
+  "letter_mass": 0.9971026182174683
+ },
+ "1352": {
+  "premise": "Boys on a field playing flag football with one boy wearing the red flag clutching the football while a boy with a yellow flag dives to get his red flag.",
+  "hypothesis": "A boy attempts to tackle an opposing player in a game of flag football",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.8605967164039612,
+   0.11646910011768341,
+   0.022934118285775185
+  ],
+  "letter_mass": 0.5233553051948547
+ },
+ "1368": {
+  "premise": "A young boy in a red jacket and a child in a blue jacket sitting on the bank next to water.",
+  "hypothesis": "Two children are outside.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9970420002937317,
+   0.0024714202154427767,
+   0.0004866514937020838
+  ],
+  "letter_mass": 0.7304482460021973
+ },
+ "1390": {
+  "premise": "A woman is pushing her bike with a baby carriage in front.",
+  "hypothesis": "A woman is pushing groceries in a cart.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6509682536125183,
+   0.000593606207985431,
+   0.34843820333480835
+  ],
+  "letter_mass": 0.997780978679657
+ },
+ "1391": {
+  "premise": "A woman is pushing her bike with a baby carriage in front.",
+  "hypothesis": "A woman is taking her child for a stroll.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.8421164155006409,
+   0.06912512332201004,
+   0.08875841647386551
+  ],
+  "letter_mass": 0.9859215021133423
+ },
+ "1399": {
+  "premise": "Two men and a lady are standing outside.",
+  "hypothesis": "They are riding the bus.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8349221348762512,
+   0.0006718894001096487,
+   0.1644059121608734
+  ],
+  "letter_mass": 0.9967360496520996
+ },
+ "1400": {
+  "premise": "A person in a blue and yellow snowsuit is snowboarding and snow is coming up in the air around the board.",
+  "hypothesis": "A snowboarder is performing tricks.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.675315260887146,
+   0.2815132737159729,
+   0.04317145794630051
+  ],
+  "letter_mass": 0.5719940662384033
+ },
+ "1432": {
+  "premise": "A man is holding a bus pole in front of a building.",
+  "hypothesis": "The woman is finishing her work as a hair stylist",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.4377592206001282,
+   0.0001468518457841128,
+   0.56209397315979
+  ],
+  "letter_mass": 0.9995680451393127
+ },
+ "1434": {
+  "premise": "A woman in brown boots talks on her cellphone and holds an umbrella.",
+  "hypothesis": "A woman is standing in the rain.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9259825944900513,
+   0.052240367978811264,
+   0.021777024492621422
+  ],
+  "letter_mass": 0.9490611553192139
+ },
+ "1441": {
+  "premise": "Many people have painted faces at night.",
+  "hypothesis": "There are at least 2 people.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.966670036315918,
+   0.015624766238033772,
+   0.017705179750919342
+  ],
+  "letter_mass": 0.9773733615875244
+ },
+ "1444": {
+  "premise": "Old man crafting something in his workshop.",
+  "hypothesis": "An old man is working.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9990295171737671,
+   0.0007094851462170482,
+   0.00026100498507730663
+  ],
+  "letter_mass": 0.8516687154769897
+ },
+ "1447": {
+  "premise": "A man with a cowboy hat green plaid shirt, jeans, and red boots and chaps rides a bay horse next to a young boy with a cowboy hat and blue shirt, jeans and chaps rides a pony next to him.",
+  "hypothesis": "A man is riding a motorcycle next to a boy on a bicycle.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6500073671340942,
+   0.0020688308868557215,
+   0.3479238748550415
+  ],
+  "letter_mass": 0.9974379539489746
+ },
+ "1454": {
+  "premise": "Two people one in a brown shirt wearing a backpack and the other wearing a pick sweater and bike helmet are kneeling at a bicycle tire.",
+  "hypothesis": "A person in a shirt",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9946584105491638,
+   0.0021758065558969975,
+   0.0031657798681408167
+  ],
+  "letter_mass": 0.9143567085266113
+ },
+ "1473": {
+  "premise": "There are five white individuals on a stage in a line, the outer four are looking inward toward the middle individual who has a beard.",
+  "hypothesis": "A man with a beard is surrounded by people on a stage.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9606553912162781,
+   0.03287182003259659,
+   0.0064728450961411
+  ],
+  "letter_mass": 0.7808771133422852
+ },
+ "1494": {
+  "premise": "Black dog with orange ball approaches camera across dead leaves.",
+  "hypothesis": "An animal is playing with toys.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.8580345511436462,
+   0.07980964332818985,
+   0.062155816704034805
+  ],
+  "letter_mass": 0.7952798008918762
+ },
+ "1495": {
+  "premise": "A woman is standing in a very large produce section of a grocery store.",
+  "hypothesis": "A Man is standing in a very large produce section of a grocery store.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8659069538116455,
+   0.0013018384343013167,
+   0.13279114663600922
+  ],
+  "letter_mass": 0.9980095624923706
+ },
+ "1498": {
+  "premise": "Young blond girl holding chopsticks looks with red eyes at camera while another girl in the background looks at food.",
+  "hypothesis": "The girl has shoulder length hair.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8391011357307434,
+   0.04733884707093239,
+   0.11355998367071152
+  ],
+  "letter_mass": 0.9524655938148499
+ },
+ "1547": {
+  "premise": "A teenage boy is standing in front of a game machine in an arcade hall ready to put a token into a coin slot.",
+  "hypothesis": "A teenage boy is at a arcade and is about to play his favorite game.",
+  "label": 1,
+  "predicted_label": 1,
+  "probs": [
+   0.3686433434486389,
+   0.6077900528907776,
+   0.023566577583551407
+  ],
+  "letter_mass": 0.898470401763916
+ },
+ "1551": {
+  "premise": "A person in red playing football on the beach.",
+  "hypothesis": "There is someone playing on a beach.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9982037544250488,
+   0.001500738668255508,
+   0.0002955129893962294
+  ],
+  "letter_mass": 0.8805113434791565
+ },
+ "1552": {
+  "premise": "two wrestlers wrestling, the one on the bottom is in submission and could possibly be in pain.",
+  "hypothesis": "They fight for the championship belt in this final match",
+  "label": 1,
+  "predicted_label": 2,
+  "probs": [
+   0.37475502490997314,
+   0.20059192180633545,
+   0.4246530830860138
+  ],
+  "letter_mass": 0.9799438118934631
+ },
+ "1605": {
+  "premise": "A woman in a purple dress talks on her cellphone and a man reads a book as a two-story bus passes by outside their window.",
+  "hypothesis": "a woman talks on her phone",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9988604784011841,
+   0.0007093651220202446,
+   0.0004302517045289278
+  ],
+  "letter_mass": 0.914612352848053
+ },
+ "1607": {
+  "premise": "Two girls are in line about to order at a Mexican eatery.",
+  "hypothesis": "Two people are in line about to order at a Mexican eatery.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9990166425704956,
+   0.0008039416861720383,
+   0.0001793836272554472
+  ],
+  "letter_mass": 0.923769474029541
+ },
+ "1624": {
+  "premise": "A man in orange and white rides his mountain bike through a forest.",
+  "hypothesis": "The man is pushing his bike down the road",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7794007658958435,
+   0.023535864427685738,
+   0.1970633715391159
+  ],
+  "letter_mass": 0.9951683282852173
+ },
+ "1627": {
+  "premise": "A young boy in a brown shirt and green shorts shares a laugh with an elderly lady wearing a black pants outfit.",
+  "hypothesis": "A boy and a woman are laughing.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9973663687705994,
+   0.001925370073877275,
+   0.000708304054569453
+  ],
+  "letter_mass": 0.851456344127655
+ },
+ "1634": {
+  "premise": "A young man is caught in midair while doing a skateboard trick in an urban environment.",
+  "hypothesis": "There are people watching the skateboarder.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8580345511436462,
+   0.07980964332818985,
+   0.062155816704034805
+  ],
+  "letter_mass": 0.8922806978225708
+ },
+ "1637": {
+  "premise": "Young people in uniform are playing in a rugby game.",
+  "hypothesis": "People are playing a rugby game.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9983404874801636,
+   0.0013245786540210247,
+   0.0003349060716573149
+  ],
+  "letter_mass": 0.8666711449623108
+ },
+ "1644": {
+  "premise": "A man drawing pictures of individuals sits under an umbrella with previous works such as justin beiber around him.",
+  "hypothesis": "a man is drawing",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9990872144699097,
+   0.0007095261244103312,
+   0.00020328264508862048
+  ],
+  "letter_mass": 0.8664753437042236
+ },
+ "1645": {
+  "premise": "A couple of travelers in a train station.",
+  "hypothesis": "Some travelers are at a train station.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9975226521492004,
+   0.002182072028517723,
+   0.00029531135805882514
+  ],
+  "letter_mass": 0.9044551849365234
+ },
+ "1648": {
+  "premise": "A man and woman, she's dressed all in white, he has a white shirt, holding hands while walking",
+  "hypothesis": "A man is stabbing a woman in the alley.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.4072703421115875,
+   0.0001548152358736843,
+   0.5925748348236084
+  ],
+  "letter_mass": 0.9992923736572266
+ },
+ "1659": {
+  "premise": "A woman nibbles at a food item in her hands.",
+  "hypothesis": "a man nibbles food from the table",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6507924795150757,
+   0.0008634586702100933,
+   0.3483441174030304
+  ],
+  "letter_mass": 0.9982301592826843
+ },
+ "1662": {
+  "premise": "A shirtless man is cooking on an outdoor grill.",
+  "hypothesis": "Someone is grilling burgers.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7491059899330139,
+   0.18940365314483643,
+   0.061490364372730255
+  ],
+  "letter_mass": 0.8472540378570557
+ },
+ "1668": {
+  "premise": "Two men, one kneeling and one squatting, are posing in front of a clear wall with shops in the background.",
+  "hypothesis": "There are two men posing for a photgraphy stunt.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9323317408561707,
+   0.052598558366298676,
+   0.01506973896175623
+  ],
+  "letter_mass": 0.9425989389419556
+ },
+ "1682": {
+  "premise": "A group of men walks next to train tracks that are covered in snow.",
+  "hypothesis": "Some men walk near the tracks.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9993724226951599,
+   0.0005527372704818845,
+   7.480486237909645e-05
+  ],
+  "letter_mass": 0.8929716944694519
+ },
+ "1689": {
+  "premise": "A man and a woman repairing something.",
+  "hypothesis": "A male and female work together to repair something.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9968655705451965,
+   0.00279999035410583,
+   0.00033441116102039814
+  ],
+  "letter_mass": 0.9524962306022644
+ },
+ "1690": {
+  "premise": "A woman in a blue shirt stands with her hands on her hips.",
+  "hypothesis": "The woman in the blue shirt is looking at paintings in a museum.",
+  "label": 1,
+  "predicted_label": 2,
+  "probs": [
+   0.46817418932914734,
+   0.001315005007199943,
+   0.5305108428001404
+  ],
+  "letter_mass": 0.9987842440605164
+ },
+ "1695": {
+  "premise": "Dog standing with 1 foot up in a large field.",
+  "hypothesis": "The dog is standing on one leg.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.984503984451294,
+   0.010936852544546127,
+   0.004559158347547054
+  ],
+  "letter_mass": 0.9629849195480347
+ },
+ "1698": {
+  "premise": "A young child is looking at a commuter train station from the train seat.",
+  "hypothesis": "The child is playing baseball at home.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6512293219566345,
+   0.00019279301341157407,
+   0.34857794642448425
+  ],
+  "letter_mass": 0.9994800090789795
+ },
+ "1699": {
+  "premise": "Two blond girls and 2 brunettes walking down a really long hallway with intricate paintings on the walls.",
+  "hypothesis": "Four people were in fighting to the death in a hallway.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.468533456325531,
+   0.0005485962610691786,
+   0.5309179425239563
+  ],
+  "letter_mass": 0.9990425705909729
+ },
+ "1715": {
+  "premise": "Two children are diving side by side into a river.",
+  "hypothesis": "Two children are diving off a high rock into a small river.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6481316089630127,
+   0.004948545712977648,
+   0.34691986441612244
+  ],
+  "letter_mass": 0.9974225163459778
+ },
+ "1720": {
+  "premise": "A lone man sitting in a large decorated area.",
+  "hypothesis": "A man is sitting.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9996064305305481,
+   0.0003353305801283568,
+   5.827171844430268e-05
+  ],
+  "letter_mass": 0.8350635766983032
+ },
+ "1725": {
+  "premise": "Two men not wearing any pants are sitting next to each other, both reading, on public transportation.",
+  "hypothesis": "The two men step off the bus.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.9648732542991638,
+   0.002110651694238186,
+   0.0330161452293396
+  ],
+  "letter_mass": 0.9862318634986877
+ },
+ "1729": {
+  "premise": "Middle-aged man in jeans and dark blue t-shirt carrying a black item and walking across a lawn.",
+  "hypothesis": "Man in dark clothing walks across a lawn.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9991507530212402,
+   0.0007095712935552001,
+   0.00013972287706565112
+  ],
+  "letter_mass": 0.892910361289978
+ },
+ "1730": {
+  "premise": "Middle-aged man in jeans and dark blue t-shirt carrying a black item and walking across a lawn.",
+  "hypothesis": "Man burying his dead dog.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7310003042221069,
+   7.961234950926155e-05,
+   0.26892000436782837
+  ],
+  "letter_mass": 0.9990462064743042
+ },
+ "1739": {
+  "premise": "Horses jumping a hurdle in a race.",
+  "hypothesis": "A lion is eating a huge slab of raw meat.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5311147570610046,
+   0.0001781692262738943,
+   0.4687071144580841
+  ],
+  "letter_mass": 0.9979950785636902
+ },
+ "1741": {
+  "premise": "A mountain biker rides up a hill on a red bicycle.",
+  "hypothesis": "The biker rode up the hill.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9992154836654663,
+   0.0006262349779717624,
+   0.00015833700308576226
+  ],
+  "letter_mass": 0.9237433075904846
+ },
+ "1772": {
+  "premise": "A blond guitarist, dressed all in black, performs.",
+  "hypothesis": "A blond is pulling a book off the shelf at the library.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.5311443209648132,
+   0.00012246056576259434,
+   0.4687332212924957
+  ],
+  "letter_mass": 0.9996777772903442
+ },
+ "1776": {
+  "premise": "A lady dances in a polka dot dress and a head of flowers with a fan clasped in her hand while others are looking in a different direction with two men holding onto a ladder and others discussing.",
+  "hypothesis": "A woman dances with a fan.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9959220886230469,
+   0.003591855987906456,
+   0.00048610486555844545
+  ],
+  "letter_mass": 0.730586588382721
+ },
+ "1782": {
+  "premise": "Four women in front of Odeon wear similar black, pink and white superman type shirts and jean skirts.",
+  "hypothesis": "Four women are looking at their cellphones while the wait in a long line.",
+  "label": 1,
+  "predicted_label": 2,
+  "probs": [
+   0.3482073247432709,
+   0.0012558316811919212,
+   0.6505368947982788
+  ],
+  "letter_mass": 0.9986489415168762
+ },
+ "1792": {
+  "premise": "A woman dressed in a black sweater, blue jeans, and golden high heel boots is looking a merchandise in a storefront window.",
+  "hypothesis": "A woman is window shopping.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9970420002937317,
+   0.0024714202154427767,
+   0.0004866514937020838
+  ],
+  "letter_mass": 0.7767781615257263
+ },
+ "1795": {
+  "premise": "A group of people play a game in the road.",
+  "hypothesis": "people playing a game on a hot summer day",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.46689873933792114,
+   0.24991287291049957,
+   0.2831883728504181
+  ],
+  "letter_mass": 0.981792688369751
+ },
+ "1823": {
+  "premise": "Woman sitting at a park bench reading a book.",
+  "hypothesis": "The woman is waiting on a friend.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6708337664604187,
+   0.012286749668419361,
+   0.3168794512748718
+  ],
+  "letter_mass": 0.9976260662078857
+ },
+ "1826": {
+  "premise": "A man in a hat is riding a motorized skateboard.",
+  "hypothesis": "The guy with a hat is using a skateboard.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9964941143989563,
+   0.003171622520312667,
+   0.0003342865384183824
+  ],
+  "letter_mass": 0.974014401435852
+ },
+ "1833": {
+  "premise": "A man in a green shirt playing drums.",
+  "hypothesis": "The man plays a percussive instrument.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.955000638961792,
+   0.04195979982614517,
+   0.003039557719603181
+  ],
+  "letter_mass": 0.737007200717926
+ },
+ "1839": {
+  "premise": "A man in a black jacket plays a black electric guitar and sings.",
+  "hypothesis": "A man is playing whose is in a band is playing an electric guitar.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9240065217018127,
+   0.06693480908870697,
+   0.009058641269803047
+  ],
+  "letter_mass": 0.9355095028877258
+ },
+ "1840": {
+  "premise": "A man in a black jacket plays a black electric guitar and sings.",
+  "hypothesis": "A man is playing on an electric guitar.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9972668886184692,
+   0.002181512536481023,
+   0.0005515727098099887
+  ],
+  "letter_mass": 0.9321717619895935
+ },
+ "1847": {
+  "premise": "A man sits beside parked cars on a city street.",
+  "hypothesis": "A man is sitting.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9996192455291748,
+   0.00029593202634714544,
+   8.478594099869952e-05
+  ],
+  "letter_mass": 0.7305646538734436
+ },
+ "1859": {
+  "premise": "A man in a light colored uniform is outside an Asian restaurant cleaning the display window which features exotic foods hanging on hooks.",
+  "hypothesis": "A man has a light colored uniform.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9994776844978333,
+   0.00026112206978723407,
+   0.00026112206978723407
+  ],
+  "letter_mass": 0.9042250514030457
+ },
+ "1863": {
+  "premise": "Two young men play trumpet in traditional mariachi dress.",
+  "hypothesis": "Two young men wearing traditional mariachi dress are playing the trumpet on a stage in front of a crowd.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.4658355414867401,
+   0.36279308795928955,
+   0.17137134075164795
+  ],
+  "letter_mass": 0.9522144794464111
+ },
+ "1869": {
+  "premise": "A man wearing black clothing is standing at an empty table that has water glasses and papers strewn about.",
+  "hypothesis": "A man is standing around.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9988859295845032,
+   0.0009108660742640495,
+   0.00020324169599916786
+  ],
+  "letter_mass": 0.6218246221542358
+ },
+ "1875": {
+  "premise": "A young child is being held by another child looking straight at us.",
+  "hypothesis": "The child is a toddler.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9462112188339233,
+   0.02857310324907303,
+   0.025215674191713333
+  ],
+  "letter_mass": 0.9680691957473755
+ },
+ "1877": {
+  "premise": "A group of people in white sports outfits are gathered together while one of them performs a dance.",
+  "hypothesis": "The group of people has a person doing a dance performance.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9995898604393005,
+   0.0003353250212967396,
+   7.482113869627938e-05
+  ],
+  "letter_mass": 0.9042375087738037
+ },
+ "1878": {
+  "premise": "A small dark-haired boy climbing in a large tree.",
+  "hypothesis": "A small dark-haired boy is climbing over a car seat.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.8169654011726379,
+   0.0007449759868904948,
+   0.18228963017463684
+  ],
+  "letter_mass": 0.9989687204360962
+ },
+ "1880": {
+  "premise": "A group of Indian young women and girls are bathing at the edge of a pool with their dry clothes and a building in the background.",
+  "hypothesis": "A group of women are bathing.",
+  "label": 0,
+  "predicted_label": 0,
+  "probs": [
+   0.9984809756278992,
+   0.001031727995723486,
+   0.0004873538273386657
+  ],
+  "letter_mass": 0.8802074193954468
+ },
+ "1881": {
+  "premise": "A group of Indian young women and girls are bathing at the edge of a pool with their dry clothes and a building in the background.",
+  "hypothesis": "A group of men playfully splash water at each other.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6782893538475037,
+   0.001309406477957964,
+   0.3204011917114258
+  ],
+  "letter_mass": 0.9965974688529968
+ },
+ "1888": {
+  "premise": "a cat sits alone in dry grass.",
+  "hypothesis": "A cat waits for a mouse.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.6204327940940857,
+   0.0032557323575019836,
+   0.3763115108013153
+  ],
+  "letter_mass": 0.9981572031974792
+ },
+ "1890": {
+  "premise": "A girl and a guy biking down a long strip of road with people jogging in the distance.",
+  "hypothesis": "A boyfriend and girlfriend enjoy a date of riding their bikes through the park.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.4600294232368469,
+   0.07994112372398376,
+   0.4600294232368469
+  ],
+  "letter_mass": 0.9904248714447021
+ },
+ "1891": {
+  "premise": "Two guys are examining the front brakes on a bike, while one guy with a wrench is working on them.",
+  "hypothesis": "A tall person with a wrench",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.7661571502685547,
+   0.06289000809192657,
+   0.17095276713371277
+  ],
+  "letter_mass": 0.9501739144325256
+ },
+ "1910": {
+  "premise": "A man in a white shirt waves his hand under a white and blue umbrella.",
+  "hypothesis": "A man is standing on his head under water.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.499741792678833,
+   0.0005163820460438728,
+   0.499741792678833
+  ],
+  "letter_mass": 0.9997732043266296
+ },
+ "1945": {
+  "premise": "A man in a light pink polo shirt holds a flag splayed out in the air behind him.",
+  "hypothesis": "a man is laying at the beach",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.7539453506469727,
+   0.001284436322748661,
+   0.24477021396160126
+  ],
+  "letter_mass": 0.9967483878135681
+ },
+ "1973": {
+  "premise": "Two ladies looking for bread to purchase.",
+  "hypothesis": "The women are eating bread.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.9169458150863647,
+   0.024435777217149734,
+   0.05861838161945343
+  ],
+  "letter_mass": 0.9755312204360962
+ },
+ "1977": {
+  "premise": "A little girl in a red and white shirt stands next to some caricatures of celebrities at an art fair.",
+  "hypothesis": "a kid stands near modern art",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.9454156756401062,
+   0.032350342720746994,
+   0.022234046831727028
+  ],
+  "letter_mass": 0.9345341324806213
+ },
+ "1979": {
+  "premise": "A firefighter, in full uniform, looks off into the distance.",
+  "hypothesis": "The firefighter is sleeping inside the firetruck.",
+  "label": 2,
+  "predicted_label": 0,
+  "probs": [
+   0.6221062541007996,
+   0.0005672874394804239,
+   0.37732651829719543
+  ],
+  "letter_mass": 0.99943608045578
+ },
+ "1981": {
+  "premise": "An entertainer in a black shirt with a red tie and red suspenders, in Toronto, is playing with fire.",
+  "hypothesis": "Two dogs play around with a yellow tennis ball.",
+  "label": 2,
+  "predicted_label": 2,
+  "probs": [
+   0.2450423687696457,
+   0.0001740228181006387,
+   0.7547836303710938
+  ],
+  "letter_mass": 0.9995876550674438
+ },
+ "1982": {
+  "premise": "Two guys sitting in a room with green and white curtain.",
+  "hypothesis": "Two men are sitting and smoking.",
+  "label": 1,
+  "predicted_label": 0,
+  "probs": [
+   0.8564435839653015,
+   0.012216511182487011,
+   0.1313398778438568
+  ],
+  "letter_mass": 0.996362030506134
+ }
+}

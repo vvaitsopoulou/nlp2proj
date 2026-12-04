@@ -1,0 +1,66 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/stress_negation.pkl",
+  "output_path": "predictions-robust/stress_negation",
+  "folds": [
+   "0"
+  ],
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 2,
+  "demo_order": "shuffled",
+  "demo_seed": 1,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k2-shuffled-d1",
+ "fold": "0",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [
+  [
+   "A woman in blue breastfeeding an infant as a nurse watches.",
+   "A woman is changing the diaper of her child.",
+   2
+  ],
+  [
+   "There is a man in a white shirt and khaki pants in the background.",
+   "A woman and child are sitting in the background.",
+   2
+  ],
+  [
+   "Two men work together to attach pieces of wood in a room set up for carpentry.",
+   "The men are building a table.",
+   1
+  ],
+  [
+   "Spectators are watching a bull rider as the bull is bucking.",
+   "The bull riders were kind of scared of the bull",
+   1
+  ],
+  [
+   "A crowded street corner in an oriental country.",
+   "There are many people on the street corner.",
+   0
+  ],
+  [
+   "Four people with orange safety vest in a field hunting.",
+   "Four people with vests are in a field hunting.",
+   0
+  ]
+ ],
+ "n_examples": 2000,
+ "seconds": 7.658130884170532,
+ "examples_per_second": 261.16033145033197,
+ "peak_gpu_memory_gb": 5.340015104
+}

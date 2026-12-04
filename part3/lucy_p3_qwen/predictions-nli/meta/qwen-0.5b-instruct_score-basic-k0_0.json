@@ -1,0 +1,35 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/snli_screen.pkl",
+  "output_path": "predictions-nli",
+  "folds": [
+   "0"
+  ],
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 0,
+  "demo_order": "fixed",
+  "demo_seed": 0,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k0",
+ "fold": "0",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [],
+ "n_examples": 2000,
+ "seconds": 3.0132033824920654,
+ "examples_per_second": 663.7454383666272,
+ "peak_gpu_memory_gb": 2.676987904
+}

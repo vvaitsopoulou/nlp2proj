@@ -1,0 +1,33 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct-ft-lora",
+  "adapter_path": "lora-nli/full",
+  "input_path": "data/snli_cv_seed0.pkl",
+  "output_path": "predictions-ft-cv",
+  "folds": null,
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 0,
+  "demo_order": "fixed",
+  "demo_seed": 0,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k0",
+ "fold": "3",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [],
+ "n_examples": 8000,
+ "seconds": 12.581472873687744,
+ "examples_per_second": 635.8556013525885,
+ "peak_gpu_memory_gb": 2.758905856
+}

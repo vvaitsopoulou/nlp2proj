@@ -1,0 +1,66 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/snli_calib.pkl",
+  "output_path": "predictions-calib",
+  "folds": [
+   "0"
+  ],
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 2,
+  "demo_order": "shuffled",
+  "demo_seed": 4,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k2-shuffled-d4",
+ "fold": "0",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [
+  [
+   "Two men, one man selling fruit the other inspecting the fruit and conversing with the seller.",
+   "Two men sleeping on a street.",
+   2
+  ],
+  [
+   "Two middle-aged men wearing matching hats are holding bagpipes while looking in the same direction.",
+   "Two men are holding guitars.",
+   2
+  ],
+  [
+   "A group of people cheer outdoors behind a man with a microphone.",
+   "A group of humans are outdoors.",
+   0
+  ],
+  [
+   "A man wearing jeans and a t-shirt plays guitar for a smiling woman and child as they sit on a staircase near red and orange balloons.",
+   "A man is playing guitar for his son and wife.",
+   1
+  ],
+  [
+   "Two police officer looking men on a motorcycle, with a white ice chest on it as well, wearing hats",
+   "Police in uniform are on a motorcycle.",
+   0
+  ],
+  [
+   "Two young women wearing safety goggles while working in a laboratory.",
+   "Two women are working on dangerous chemicals.",
+   1
+  ]
+ ],
+ "n_examples": 1000,
+ "seconds": 4.141079425811768,
+ "examples_per_second": 241.48293166436235,
+ "peak_gpu_memory_gb": 5.309703168
+}

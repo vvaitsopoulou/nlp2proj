@@ -1,0 +1,64 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/snli_cv_seed0_pool.pkl",
+  "output_path": "predictions-cv",
+  "folds": null,
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 2,
+  "demo_order": "shuffled",
+  "demo_seed": 2,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k2-shuffled-d2",
+ "fold": "3",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [
+  [
+   "A young man wearing a blue shirt is in midair with a bicycle",
+   "The young man is scared.",
+   1
+  ],
+  [
+   "A biker is doing tricks on his bike.",
+   "The biker is not just riding his bike in a normal fashion",
+   0
+  ],
+  [
+   "A boy in a yellow shirt looks out over a body of water with several other people.",
+   "Boy looking at a large body of water.",
+   0
+  ],
+  [
+   "A woman wearing a blue and white uniform with a white and blue hat on with her mouth open near others dressed the same.",
+   "A group of cheerleaders is dancing excitedly.",
+   1
+  ],
+  [
+   "Playing tee ball is such fun for this little boy.",
+   "An older man throwing a ball in the air by himself",
+   2
+  ],
+  [
+   "A man in a yellow jacket takes a picture while leaning against a car while another man works on the car on the opposite side.",
+   "Two men stand in their boat",
+   2
+  ]
+ ],
+ "n_examples": 8000,
+ "seconds": 30.39908766746521,
+ "examples_per_second": 263.1657925892968,
+ "peak_gpu_memory_gb": 5.624397312
+}

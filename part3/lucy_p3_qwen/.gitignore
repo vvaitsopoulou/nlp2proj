@@ -1,0 +1,15 @@
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Slurm logs
+slurm-*.out
+logs/
+
+# Large / rebuildable
+*.pkl
+lora-models/
+lora-nli/
+**/trainer_tmp/
+**/checkpoint-*/

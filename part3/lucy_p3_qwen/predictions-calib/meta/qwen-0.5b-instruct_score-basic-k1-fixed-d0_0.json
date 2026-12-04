@@ -1,0 +1,51 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/snli_calib.pkl",
+  "output_path": "predictions-calib",
+  "folds": [
+   "0"
+  ],
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 1,
+  "demo_order": "fixed",
+  "demo_seed": 0,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k1-fixed-d0",
+ "fold": "0",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [
+  [
+   "A woman in a red jacket is having a drink on the hood of a car.",
+   "A woman is drinking on top of her car.",
+   0
+  ],
+  [
+   "Old man and woman in jackets facing each other",
+   "young lady and a a man sitting near to each.",
+   1
+  ],
+  [
+   "Three women participate in a roller derby.",
+   "Three women are skiing down the mountain.",
+   2
+  ]
+ ],
+ "n_examples": 1000,
+ "seconds": 2.6667325496673584,
+ "examples_per_second": 374.9907354319193,
+ "peak_gpu_memory_gb": 3.723481088
+}

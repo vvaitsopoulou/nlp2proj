@@ -1,0 +1,66 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/stress_negation.pkl",
+  "output_path": "predictions-robust/stress_negation",
+  "folds": [
+   "0"
+  ],
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 2,
+  "demo_order": "shuffled",
+  "demo_seed": 0,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k2-shuffled-d0",
+ "fold": "0",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [
+  [
+   "A woman in a red jacket is having a drink on the hood of a car.",
+   "A woman is drinking on top of her car.",
+   0
+  ],
+  [
+   "A street performer entertains a group of people by juggling bowling pins while perched on his giant unicycle.",
+   "The man who is performing also works as a mime.",
+   1
+  ],
+  [
+   "A woman practices weaving on a traditional loom.",
+   "A women is making a family blanket.",
+   1
+  ],
+  [
+   "A girl in a blue bathing suit walks across the beach.",
+   "Nobody is walking",
+   2
+  ],
+  [
+   "A skier doing a high jump from a snowy ramp near a mountain range.",
+   "dog runs from bear",
+   2
+  ],
+  [
+   "A man standing next to a wall with a company logo.",
+   "The man is a company employee.",
+   0
+  ]
+ ],
+ "n_examples": 2000,
+ "seconds": 7.590346097946167,
+ "examples_per_second": 263.4925962784714,
+ "peak_gpu_memory_gb": 5.31008
+}

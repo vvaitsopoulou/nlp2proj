@@ -1,0 +1,64 @@
+{
+ "args": {
+  "model_name": "qwen-0.5b-instruct",
+  "adapter_path": null,
+  "input_path": "data/snli_cv_seed0_pool.pkl",
+  "output_path": "predictions-cv",
+  "folds": null,
+  "split": "validation",
+  "method": "score",
+  "instruction": "basic",
+  "k_per_class": 2,
+  "demo_order": "shuffled",
+  "demo_seed": 3,
+  "max_examples": null,
+  "subset_seed": 0,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_new_tokens": 10,
+  "sample_seed": 0,
+  "batch_size": 32,
+  "device": "cuda",
+  "no_bf16": false,
+  "tag": null
+ },
+ "tag": "score-basic-k2-shuffled-d3",
+ "fold": "2",
+ "instruction_text": "You are given a premise and a hypothesis. Decide whether the premise entails the hypothesis, contradicts it, or neither.\nOptions: (A) entailment, (B) neutral, (C) contradiction.\nAnswer with a single letter (A, B or C).",
+ "demos": [
+  [
+   "a boy is throwing a ball in a little league game",
+   "A boy is throwing a ball to first base to get someone out.",
+   1
+  ],
+  [
+   "A bearded man is playing the clarinet.",
+   "A lady is playing a video game.",
+   2
+  ],
+  [
+   "Two children hanging on a large branch.",
+   "The children are asleep.",
+   2
+  ],
+  [
+   "A man performing fire stunts in the street.",
+   "A man performs stunts.",
+   0
+  ],
+  [
+   "A hiker travels along a rocky path bordered by greenery.",
+   "The hiker is carrying a water canteen.",
+   1
+  ],
+  [
+   "four members of a bike team repair a bike during a race.",
+   "One of the members is holding a tool or a part for the bike.",
+   0
+  ]
+ ],
+ "n_examples": 8000,
+ "seconds": 27.211069345474243,
+ "examples_per_second": 293.9980012704118,
+ "peak_gpu_memory_gb": 5.251540992
+}
