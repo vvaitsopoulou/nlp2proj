@@ -1,0 +1,95 @@
+{
+  "n": 8193,
+  "overall_accuracy": 0.8724520932503357,
+  "per_group": {
+    "antonyms (->contra)": {
+      "n": 1853,
+      "accuracy": 0.8759
+    },
+    "co-hyponym (->contra)": {
+      "n": 4024,
+      "accuracy": 0.9237
+    },
+    "numeric (->contra)": {
+      "n": 1422,
+      "accuracy": 0.6667
+    },
+    "synonyms (->entail)": {
+      "n": 894,
+      "accuracy": 0.962
+    }
+  },
+  "per_category": {
+    "antonyms": {
+      "n": 1147,
+      "accuracy": 0.9381
+    },
+    "antonyms_wordnet": {
+      "n": 706,
+      "accuracy": 0.7748
+    },
+    "cardinals": {
+      "n": 759,
+      "accuracy": 0.7391
+    },
+    "colors": {
+      "n": 699,
+      "accuracy": 0.9528
+    },
+    "countries": {
+      "n": 613,
+      "accuracy": 0.9886
+    },
+    "drinks": {
+      "n": 731,
+      "accuracy": 0.8796
+    },
+    "instruments": {
+      "n": 65,
+      "accuracy": 0.9846
+    },
+    "materials": {
+      "n": 397,
+      "accuracy": 0.7028
+    },
+    "nationalities": {
+      "n": 755,
+      "accuracy": 0.9828
+    },
+    "ordinals": {
+      "n": 663,
+      "accuracy": 0.5837
+    },
+    "planets": {
+      "n": 60,
+      "accuracy": 0.8833
+    },
+    "rooms": {
+      "n": 595,
+      "accuracy": 0.9496
+    },
+    "synonyms": {
+      "n": 894,
+      "accuracy": 0.962
+    },
+    "vegetables": {
+      "n": 109,
+      "accuracy": 0.9083
+    }
+  },
+  "pred_distribution": {
+    "entailment": 0.1417,
+    "neutral": 0.0967,
+    "contradiction": 0.7616
+  },
+  "system": "qwen-0.5b-lora",
+  "test": "breaking",
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

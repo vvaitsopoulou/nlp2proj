@@ -1,0 +1,16 @@
+{
+  "n": 1500,
+  "accuracy": 0.3873333333333333,
+  "macro_f1": 0.27875899868419335,
+  "above_chance": 0.054,
+  "system": "qwen-0.5b-lora",
+  "test": "hyponly",
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}
