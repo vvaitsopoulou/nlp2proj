@@ -64,6 +64,8 @@ def main(argv=None):
     ap.add_argument("--demo_seed", type=int, default=0)
     ap.add_argument("--demo_order", default="shuffle", choices=["shuffle", "interleaved", "blocked"])
     ap.add_argument("--demo_labels", default="gold", choices=["gold", "random", "flipped"])
+    ap.add_argument("--calibrate", action=argparse.BooleanOptionalAction, default=False,
+                    help="contextual calibration (Zhao 2021); the locked Qwen config uses it")
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--do_sample", action=argparse.BooleanOptionalAction, default=False)
     ap.add_argument("--temperature", type=float, default=1.0)
@@ -93,6 +95,7 @@ def main(argv=None):
         model_tag(a.model) + ("-lora" if a.adapter else ""), a.split if a.split != "fold" else f"s{a.cv_seed}f{a.fold}",
         a.mode, cfg.key, f"k{a.shots_per_class}" + (f"-d{a.demo_seed}{a.demo_order[0]}{a.demo_labels[0]}"
                                                     if a.shots_per_class else ""),
+        ("cal" if a.calibrate else None),
         (f"T{a.temperature:g}p{a.top_p:g}n{a.num_samples}" if a.do_sample else None)] if x)
     out = Path(a.out) / tag
     out.mkdir(parents=True, exist_ok=True)
@@ -106,9 +109,16 @@ def main(argv=None):
     save_rendered(tok, build_messages(p0, h0, cfg, as_tuples(demos)), out / "rendered_prompt.json")
 
     t0 = time.time()
+    p_cf = None
     if a.mode == "score":
         res = predict_scores(model, tok, items, cfg, as_tuples(demos), batch_size=a.batch_size)
         preds = res["pred"]
+        if a.calibrate:                                 # Zhao 2021: cancel the content-free label bias
+            from .calibrate import apply_calibration, content_free_probs
+            p_cf = content_free_probs(model, tok, cfg, method="first_token", demos=as_tuples(demos))
+            cal, preds = apply_calibration(res["probs"], p_cf)
+            res["probs"] = cal.tolist()
+            p_cf = p_cf.tolist()
     else:
         res = generate_answers(model, tok, items, cfg, as_tuples(demos), batch_size=a.batch_size,
                                do_sample=a.do_sample, temperature=a.temperature, top_p=a.top_p,
@@ -131,7 +141,7 @@ def main(argv=None):
         correct = [int(p == g) for p, g in zip(preds, golds)]
         metrics["fold_accuracies"] = fold_accuracies(correct, data["fold_of"])
     metrics.update(seconds=seconds, items_per_second=len(items) / seconds, args=vars(a),
-                   prompt_config=cfg.to_dict(), versions=versions(),
+                   prompt_config=cfg.to_dict(), versions=versions(), content_free_probs=p_cf,
                    data_fingerprints=data["manifest"]["fingerprints"])
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str))
     print(f"{tag}: acc={metrics['accuracy']:.4f} invalid={metrics['invalid_rate']:.4f} "
