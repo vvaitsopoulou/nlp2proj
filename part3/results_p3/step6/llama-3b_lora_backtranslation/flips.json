@@ -1,0 +1,44 @@
+{
+  "n": 600,
+  "accuracy_original": 0.9033,
+  "macro_f1_original": 0.9038,
+  "P'H": {
+    "n": 513,
+    "flip_rate": 0.0429,
+    "acc_original": 0.9064,
+    "acc_para": 0.8889,
+    "wrong_to_right": 6,
+    "right_to_wrong": 15,
+    "consistent_correct": 0.8772
+  },
+  "PH'": {
+    "n": 544,
+    "flip_rate": 0.0533,
+    "acc_original": 0.9044,
+    "acc_para": 0.875,
+    "wrong_to_right": 6,
+    "right_to_wrong": 22,
+    "consistent_correct": 0.864
+  },
+  "P'H'": {
+    "n": 476,
+    "flip_rate": 0.0651,
+    "acc_original": 0.9055,
+    "acc_para": 0.8718,
+    "wrong_to_right": 7,
+    "right_to_wrong": 23,
+    "consistent_correct": 0.8571
+  },
+  "system": "llama-3b-lora",
+  "paraphraser": "backtranslation",
+  "kept_premise": 513,
+  "kept_hypothesis": 544,
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.08",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}

@@ -1,102 +1,205 @@
-"""Paraphrasing for NLI (audit item 10).
+"""Step 6: paraphrase robustness (Q4b) — generation, meaning filter, surface metrics.
 
-Tutorial problems fixed here:
-* the whole input string was paraphrased -> premise and hypothesis are paraphrased
-  separately, so the conditions P'H, PH' and P'H' can all be built (Verma et al. 2023);
-* sampling was seeded with random.seed only -> torch is seeded per item, so a rerun
-  reproduces the same paraphrases;
-* `--do_sample type=bool` made any value, including "False", evaluate to True
-  -> a real boolean flag (--do_sample / --no-do_sample);
-* a hard-coded NLTK path pointed at the TA's project folder -> standard NLTK lookup;
-* items had no id -> every record carries its working-set id (wid) and label.
+We paraphrase the premise and hypothesis SEPARATELY, keep only rewrites that preserve meaning, and
+(in step6.py) measure how often each system changes its answer. The meaning check is the crux: a
+paraphrase that drops a "not" or makes the hypothesis more specific changes the gold label, so an
+"inconsistency" there would be correct behaviour. We therefore filter with an EXTERNAL NLI model
+(bidirectional entailment) that is not one of the systems under test.
 
-The meaning check (bidirectional entailment filter, surface-change stats, manual audit)
-is Step 6; this module only produces the raw paraphrases.
+Two independent paraphrasers (never one of the evaluated LLMs — that would be a confound):
+  - back-translation through German (MarianMT) — small, fast, the default.
+  - DIPPER (kalpeshk2011/dipper-paraphraser-xxl, 11B) — the tutorial's, heavier; opt-in.
 
-CLI (on a GPU node with >= ~24 GB for DIPPER in fp16):
-    python -m nli3.paraphrase --step0 data/step0_data.pkl --cv_seed 0 --fold 0 \
-        --per_class 200 --out data/paraphrases/dipper
+    python -m nli3.paraphrase --step0 data/step0_data.pkl --paraphraser backtranslation \
+        --per_class 200 --out results_p3/step6
 """
 from __future__ import annotations
 
 import argparse
 import json
-import random
+import math
 import time
+from collections import Counter
 from pathlib import Path
 
 import torch
 
+from .models import versions
 from .prompts import unpack
 
 
-class DipperParaphraser:
-    """DIPPER (Krishna et al. 2023), adapted from the authors' reference code on HF."""
-
-    def __init__(self, model="kalpeshk2011/dipper-paraphraser-xxl", verbose=True):
-        from transformers import T5ForConditionalGeneration, T5Tokenizer
-
-        from .models import _dtype_kwargs
-
-        t0 = time.time()
-        self.tokenizer = T5Tokenizer.from_pretrained("google/t5-v1_1-xxl")
-        self.model = T5ForConditionalGeneration.from_pretrained(
-            model, device_map="auto", **_dtype_kwargs(torch.float16))
-        self.model.eval()
-        if verbose:
-            print(f"{model} loaded in {time.time() - t0:.0f}s")
-
-    @torch.inference_mode()
-    def __call__(self, text: str, lex_diversity: int = 40, order_diversity: int = 20,
-                 **gen_kwargs) -> str:
-        assert lex_diversity in (0, 20, 40, 60, 80, 100)
-        assert order_diversity in (0, 20, 40, 60, 80, 100)
-        # SNLI sentences are single sentences: one window, no prefix context. Passing the
-        # premise as context when paraphrasing the hypothesis could leak premise content.
-        src = f"lexical = {100 - lex_diversity}, order = {100 - order_diversity} <sent> {' '.join(text.split())} </sent>"
-        enc = self.tokenizer([src], return_tensors="pt").to(self.model.device)
-        out = self.model.generate(**enc, **gen_kwargs)
-        return self.tokenizer.batch_decode(out, skip_special_tokens=True)[0].strip()
+# -------------------------------------------------------------- surface metrics
+def token_edit_distance(a: str, b: str) -> int:
+    at, bt = a.split(), b.split()
+    dp = list(range(len(bt) + 1))
+    for i, ca in enumerate(at, 1):
+        prev, dp[0] = dp[0], i
+        for j, cb in enumerate(bt, 1):
+            prev, dp[j] = dp[j], min(dp[j] + 1, dp[j - 1] + 1, prev + (ca != cb))
+    return dp[-1]
 
 
-def sample_for_paraphrase(working_set, fold_of_seed, fold: int, per_class: int, seed: int):
-    """Stratified sample of one validation fold, returned with working-set ids."""
-    rng = random.Random(seed)
-    by_label = {0: [], 1: [], 2: []}
-    for wid, it in enumerate(working_set):
-        if int(fold_of_seed[wid]) == fold:
-            by_label[unpack(it)[2]].append(wid)
-    return sorted(w for l in (0, 1, 2) for w in rng.sample(by_label[l], per_class))
+def _ngrams(toks, n):
+    return Counter(tuple(toks[i:i + n]) for i in range(len(toks) - n + 1))
 
 
-def paraphrase_items(paraphrase_fn, working_set, wids, seed: int = 42, sides=("premise", "hypothesis"),
-                     checkpoint_path=None, **kwargs) -> list[dict]:
-    """Paraphrase each side of each selected item separately (seeded per item and side)."""
-    done = {}
-    if checkpoint_path and Path(checkpoint_path).exists():
-        done = {r["wid"]: r for r in json.loads(Path(checkpoint_path).read_text())}
-    records = []
-    for n, wid in enumerate(wids):
-        if wid in done:
-            records.append(done[wid])
+def sentence_bleu(ref: str, hyp: str, max_n: int = 4) -> float:
+    """Simple smoothed sentence BLEU (surface-overlap proxy; lower = more rewording)."""
+    rt, ht = ref.split(), hyp.split()
+    if not ht:
+        return 0.0
+    ps = []
+    for n in range(1, max_n + 1):
+        hng = _ngrams(ht, n)
+        if not hng:
+            ps.append(1e-9)
             continue
-        p, h, l = unpack(working_set[wid])
-        rec = {"wid": int(wid), "label": l, "premise": p, "hypothesis": h}
-        for k, side in enumerate(sides):
-            torch.manual_seed(seed * 1_000_003 + wid * 2 + k)
-            rec[f"{side}_para"] = paraphrase_fn(rec[side], **kwargs)
-        records.append(rec)
-        if checkpoint_path and (n + 1) % 50 == 0:
-            Path(checkpoint_path).write_text(json.dumps(records, ensure_ascii=False))
-    if checkpoint_path:
-        Path(checkpoint_path).write_text(json.dumps(records, ensure_ascii=False))
-    return records
+        overlap = sum((hng & _ngrams(rt, n)).values())
+        ps.append(max(overlap / sum(hng.values()), 1e-9))
+    bp = 1.0 if len(ht) > len(rt) else math.exp(1 - len(rt) / max(1, len(ht)))
+    return bp * math.exp(sum(math.log(p) for p in ps) / max_n)
 
 
-def conditions(rec: dict) -> dict:
-    """The four versions of one item, as ((premise, hypothesis), label)."""
-    p, h, pp, hp, l = rec["premise"], rec["hypothesis"], rec["premise_para"], rec["hypothesis_para"], rec["label"]
-    return {"PH": ((p, h), l), "P'H": ((pp, h), l), "PH'": ((p, hp), l), "P'H'": ((pp, hp), l)}
+def surface_metrics(orig: str, para: str) -> dict:
+    return {"edit_distance": token_edit_distance(orig, para),
+            "bleu": round(sentence_bleu(orig, para), 4),
+            "is_copy": orig.strip().lower() == para.strip().lower()}
+
+
+# ------------------------------------------------------------------- generation
+def _device():
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def backtranslate(texts, fwd="Helsinki-NLP/opus-mt-en-de", bwd="Helsinki-NLP/opus-mt-de-en",
+                  batch_size=32, num_beams=5, seed=0) -> list[str]:
+    """en -> de -> en pivot paraphrase (MarianMT). Independent of the evaluated LLMs."""
+    from transformers import MarianMTModel, MarianTokenizer
+
+    torch.manual_seed(seed)
+    dev = _device()
+
+    def translate(src, tok_name, mdl_name):
+        tok = MarianTokenizer.from_pretrained(tok_name)
+        mdl = MarianMTModel.from_pretrained(mdl_name).to(dev).eval()
+        out = []
+        for i in range(0, len(src), batch_size):
+            batch = src[i:i + batch_size]
+            enc = tok(batch, return_tensors="pt", padding=True, truncation=True, max_length=128).to(dev)
+            with torch.inference_mode():
+                gen = mdl.generate(**enc, num_beams=num_beams, max_length=160)
+            out.extend(tok.batch_decode(gen, skip_special_tokens=True))
+        del mdl
+        if dev == "cuda":
+            torch.cuda.empty_cache()
+        return out
+
+    de = translate(texts, fwd, fwd)
+    return translate(de, bwd, bwd)
+
+
+def dipper_paraphrase(texts, lex=40, order=20, batch_size=8, seed=0,
+                      model_name="kalpeshk2011/dipper-paraphraser-xxl") -> list[str]:
+    """DIPPER (11B T5-XXL). Heavy — opt-in. lex/order diversity per the tutorial (40/20)."""
+    from transformers import AutoTokenizer, T5ForConditionalGeneration
+
+    torch.manual_seed(seed)
+    dev = _device()
+    tok = AutoTokenizer.from_pretrained("google/t5-v1_1-xxl")
+    mdl = T5ForConditionalGeneration.from_pretrained(model_name, torch_dtype=torch.bfloat16).to(dev).eval()
+    lex_code, order_code = 100 - lex, 100 - order
+    out = []
+    for i in range(0, len(texts), batch_size):
+        prompts = [f"lexical = {lex_code}, order = {order_code} <sent> {t} </sent>"
+                   for t in texts[i:i + batch_size]]
+        enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=256).to(dev)
+        with torch.inference_mode():
+            gen = mdl.generate(**enc, do_sample=True, top_p=0.75, max_length=256)
+        out.extend(tok.batch_decode(gen, skip_special_tokens=True))
+    del mdl
+    if dev == "cuda":
+        torch.cuda.empty_cache()
+    return out
+
+
+def paraphrase(texts, method, **kw):
+    return backtranslate(texts, **kw) if method == "backtranslation" else dipper_paraphrase(texts, **kw)
+
+
+# ----------------------------------------------------------------- meaning filter
+def _entail_probs(mdl, tok, ent_idx, premises, hyps, dev, batch_size):
+    probs = []
+    for i in range(0, len(premises), batch_size):
+        enc = tok(premises[i:i + batch_size], hyps[i:i + batch_size], return_tensors="pt",
+                  padding=True, truncation=True, max_length=256).to(dev)
+        with torch.inference_mode():
+            p = mdl(**enc).logits.softmax(-1)[:, ent_idx]
+        probs.extend(p.tolist())
+    return probs
+
+
+def meaning_filter(pairs, model_name="microsoft/deberta-large-mnli", threshold=0.5, batch_size=32) -> list[dict]:
+    """Keep a paraphrase only if orig entails para AND para entails orig, by an EXTERNAL NLI model.
+    pairs = [(orig, para)]. Returns per-pair {keep, e_fwd, e_bwd} (entailment probs both directions)."""
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    dev = _device()
+    tok = AutoTokenizer.from_pretrained(model_name)
+    mdl = AutoModelForSequenceClassification.from_pretrained(model_name).to(dev).eval()
+    ent_idx = next(i for i, lab in mdl.config.id2label.items() if lab.lower().startswith("entail"))
+
+    origs = [a for a, _ in pairs]
+    paras = [b for _, b in pairs]
+    e_fwd = _entail_probs(mdl, tok, ent_idx, origs, paras, dev, batch_size)    # orig -> para
+    e_bwd = _entail_probs(mdl, tok, ent_idx, paras, origs, dev, batch_size)    # para -> orig
+    del mdl
+    if dev == "cuda":
+        torch.cuda.empty_cache()
+    return [{"keep": bool(f >= threshold and b >= threshold), "e_fwd": round(f, 4), "e_bwd": round(b, 4)}
+            for f, b in zip(e_fwd, e_bwd)]
+
+
+# ------------------------------------------------------------------- build the set
+def sample_pairs(data, cv_seed=0, fold=0, per_class=200, seed=0) -> list[dict]:
+    import random
+
+    val = data["cv_sets"][cv_seed][fold]["validation"]
+    by_c = {0: [], 1: [], 2: []}
+    for it in val:
+        p, h, y = unpack(it)
+        by_c[y].append({"premise": p, "hypothesis": h, "label": y})
+    rng = random.Random(seed)
+    out = []
+    for c in (0, 1, 2):
+        pool = by_c[c]
+        rng.shuffle(pool)
+        out.extend(pool[:per_class])
+    return out
+
+
+def build_paraphrase_set(data, method="backtranslation", per_class=200, cv_seed=0, fold=0,
+                         filter_model="microsoft/deberta-large-mnli", seed=0) -> dict:
+    pairs = sample_pairs(data, cv_seed, fold, per_class, seed)
+    prems = [x["premise"] for x in pairs]
+    hyps = [x["hypothesis"] for x in pairs]
+    p_para = paraphrase(prems, method, seed=seed)
+    h_para = paraphrase(hyps, method, seed=seed)
+    p_flt = meaning_filter(list(zip(prems, p_para)), filter_model)
+    h_flt = meaning_filter(list(zip(hyps, h_para)), filter_model)
+
+    rows = []
+    for x, pp, hp, pf, hf in zip(pairs, p_para, h_para, p_flt, h_flt):
+        rows.append({**x, "premise_para": pp, "hypothesis_para": hp,
+                     "p_keep": pf["keep"], "h_keep": hf["keep"], "p_filter": pf, "h_filter": hf,
+                     "p_surface": surface_metrics(x["premise"], pp),
+                     "h_surface": surface_metrics(x["hypothesis"], hp)})
+    kept_p = sum(r["p_keep"] for r in rows)
+    kept_h = sum(r["h_keep"] for r in rows)
+    return {"method": method, "n": len(rows), "per_class": per_class,
+            "kept_premise": kept_p, "kept_hypothesis": kept_h,
+            "copies_premise": sum(r["p_surface"]["is_copy"] for r in rows),
+            "copies_hypothesis": sum(r["h_surface"]["is_copy"] for r in rows),
+            "rows": rows, "versions": versions()}
 
 
 def main(argv=None):
@@ -104,33 +207,23 @@ def main(argv=None):
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--step0", default="data/step0_data.pkl")
+    ap.add_argument("--paraphraser", default="backtranslation", choices=["backtranslation", "dipper"])
+    ap.add_argument("--per_class", type=int, default=200)
     ap.add_argument("--cv_seed", type=int, default=0)
     ap.add_argument("--fold", type=int, default=0)
-    ap.add_argument("--per_class", type=int, default=200)
-    ap.add_argument("--sample_seed", type=int, default=0)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--lex_diversity", type=int, default=40)
-    ap.add_argument("--order_diversity", type=int, default=20)
-    ap.add_argument("--top_p", type=float, default=0.75)
-    ap.add_argument("--max_length", type=int, default=128)
-    ap.add_argument("--do_sample", action=argparse.BooleanOptionalAction, default=True)
-    ap.add_argument("--out", default="data/paraphrases/dipper")
+    ap.add_argument("--filter_model", default="microsoft/deberta-large-mnli")
+    ap.add_argument("--out", default="results_p3/step6")
     a = ap.parse_args(argv)
 
     data = load_step0(a.step0)
-    wids = sample_for_paraphrase(data["working_set"], data["fold_of"][a.cv_seed], a.fold,
-                                 a.per_class, a.sample_seed)
-    out = Path(a.out) / f"s{a.cv_seed}-f{a.fold}"
+    t0 = time.time()
+    s = build_paraphrase_set(data, a.paraphraser, a.per_class, a.cv_seed, a.fold, a.filter_model)
+    out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    meta = {k: v for k, v in vars(a).items()}
-    (out / "metadata.json").write_text(json.dumps(meta, indent=2))
-    dp = DipperParaphraser()
-    recs = paraphrase_items(dp, data["working_set"], wids, seed=a.seed,
-                            checkpoint_path=out / "paraphrases.json",
-                            lex_diversity=a.lex_diversity, order_diversity=a.order_diversity,
-                            do_sample=a.do_sample, top_p=a.top_p, top_k=None,
-                            max_length=a.max_length)
-    print(f"wrote {len(recs)} records to {out / 'paraphrases.json'}")
+    (out / f"paraset_{a.paraphraser}.json").write_text(json.dumps(s, indent=2, default=str))
+    print(f"{a.paraphraser}: n={s['n']}  premise kept {s['kept_premise']}/{s['n']} "
+          f"(copies {s['copies_premise']})  hypothesis kept {s['kept_hypothesis']}/{s['n']} "
+          f"(copies {s['copies_hypothesis']})  [{time.time()-t0:.0f}s]  -> {out}")
 
 
 if __name__ == "__main__":

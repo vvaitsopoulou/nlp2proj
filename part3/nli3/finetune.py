@@ -342,7 +342,9 @@ def main(argv=None):
     data = load_step0(a.step0)
     fold_train = data["cv_sets"][a.cv_seed][a.fold]["training"]
     train, es = split_es(fold_train, run.es_frac, run.seed)
-    if a.n_train:
+    if len(es) > 1000:                                   # cap the early-stopping eval set: it only
+        es = random.Random(run.seed + 1).sample(es, 1000)  # picks checkpoints, and the repeated full-
+    if a.n_train:                                        # vocab eval over ~3k items OOMs the 3B models
         train = random.Random(run.seed).sample(train, a.n_train)
     name = (f"{model_tag(run.model)}-s{a.cv_seed}-f{a.fold}-r{run.r}-lr{run.lr:g}"
             f"-{run.loss_mask}-seed{run.seed}" + (f"-n{a.n_train}" if a.n_train else ""))
