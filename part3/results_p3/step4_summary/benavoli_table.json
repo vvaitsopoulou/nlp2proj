@@ -1,0 +1,202 @@
+[
+  {
+    "system":"qwen-3b-zeroshot",
+    "vs":"recurrent_40k",
+    "mean_acc":0.8796,
+    "delta":0.1508,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-3b-zeroshot > recurrent_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-3b-zeroshot",
+    "vs":"sparse_40k",
+    "mean_acc":0.8796,
+    "delta":0.2475,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-3b-zeroshot > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-3b-fewshot",
+    "vs":"recurrent_40k",
+    "mean_acc":0.8799,
+    "delta":0.1511,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-3b-fewshot > recurrent_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-3b-fewshot",
+    "vs":"sparse_40k",
+    "mean_acc":0.8799,
+    "delta":0.2477,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-3b-fewshot > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-0.5b-zeroshot",
+    "vs":"recurrent_40k",
+    "mean_acc":0.6689,
+    "delta":-0.0599,
+    "P(sys>base)":0.0,
+    "P(rope)":0.0,
+    "P(base>sys)":1.0,
+    "verdict":"decisive: recurrent_40k > qwen-0.5b-zeroshot  (p=1.000)"
+  },
+  {
+    "system":"qwen-0.5b-zeroshot",
+    "vs":"sparse_40k",
+    "mean_acc":0.6689,
+    "delta":0.0368,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-0.5b-zeroshot > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-0.5b-fewshot",
+    "vs":"recurrent_40k",
+    "mean_acc":0.642,
+    "delta":-0.0868,
+    "P(sys>base)":0.0,
+    "P(rope)":0.0,
+    "P(base>sys)":1.0,
+    "verdict":"decisive: recurrent_40k > qwen-0.5b-fewshot  (p=1.000)"
+  },
+  {
+    "system":"qwen-0.5b-fewshot",
+    "vs":"sparse_40k",
+    "mean_acc":0.642,
+    "delta":0.0099,
+    "P(sys>base)":0.884,
+    "P(rope)":0.115,
+    "P(base>sys)":0.001,
+    "verdict":"inconclusive, leaning qwen-0.5b-fewshot > sparse_40k  (p=0.884)"
+  },
+  {
+    "system":"llama-3b-zeroshot",
+    "vs":"recurrent_40k",
+    "mean_acc":0.5647,
+    "delta":-0.1641,
+    "P(sys>base)":0.0,
+    "P(rope)":0.0,
+    "P(base>sys)":1.0,
+    "verdict":"decisive: recurrent_40k > llama-3b-zeroshot  (p=1.000)"
+  },
+  {
+    "system":"llama-3b-zeroshot",
+    "vs":"sparse_40k",
+    "mean_acc":0.5647,
+    "delta":-0.0674,
+    "P(sys>base)":0.0,
+    "P(rope)":0.0,
+    "P(base>sys)":1.0,
+    "verdict":"decisive: sparse_40k > llama-3b-zeroshot  (p=1.000)"
+  },
+  {
+    "system":"llama-3b-fewshot",
+    "vs":"recurrent_40k",
+    "mean_acc":0.7276,
+    "delta":-0.0012,
+    "P(sys>base)":0.03,
+    "P(rope)":0.857,
+    "P(base>sys)":0.113,
+    "verdict":"inconclusive, leaning llama-3b-fewshot ~ recurrent_40k  (p=0.857)"
+  },
+  {
+    "system":"llama-3b-fewshot",
+    "vs":"sparse_40k",
+    "mean_acc":0.7276,
+    "delta":0.0955,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: llama-3b-fewshot > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"llama-3b-lora",
+    "vs":"recurrent_40k",
+    "mean_acc":0.8856,
+    "delta":0.1568,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: llama-3b-lora > recurrent_40k  (p=1.000)"
+  },
+  {
+    "system":"llama-3b-lora",
+    "vs":"sparse_40k",
+    "mean_acc":0.8856,
+    "delta":0.2535,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: llama-3b-lora > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-0.5b-lora",
+    "vs":"recurrent_40k",
+    "mean_acc":0.8443,
+    "delta":0.1155,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-0.5b-lora > recurrent_40k  (p=1.000)"
+  },
+  {
+    "system":"qwen-0.5b-lora",
+    "vs":"sparse_40k",
+    "mean_acc":0.8443,
+    "delta":0.2122,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: qwen-0.5b-lora > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"recurrent_40k",
+    "vs":"sparse_40k",
+    "mean_acc":0.7288,
+    "delta":0.0967,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: recurrent_40k > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"pooled_40k",
+    "vs":"recurrent_40k",
+    "mean_acc":0.6682,
+    "delta":-0.0606,
+    "P(sys>base)":0.0,
+    "P(rope)":0.0,
+    "P(base>sys)":1.0,
+    "verdict":"decisive: recurrent_40k > pooled_40k  (p=1.000)"
+  },
+  {
+    "system":"pooled_40k",
+    "vs":"sparse_40k",
+    "mean_acc":0.6682,
+    "delta":0.0361,
+    "P(sys>base)":1.0,
+    "P(rope)":0.0,
+    "P(base>sys)":0.0,
+    "verdict":"decisive: pooled_40k > sparse_40k  (p=1.000)"
+  },
+  {
+    "system":"sparse_40k",
+    "vs":"recurrent_40k",
+    "mean_acc":0.6321,
+    "delta":-0.0967,
+    "P(sys>base)":0.0,
+    "P(rope)":0.0,
+    "P(base>sys)":1.0,
+    "verdict":"decisive: recurrent_40k > sparse_40k  (p=1.000)"
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "seed": 0,
+    "order": "shuffle",
+    "label_mode": "gold",
+    "n_per_class": 4
+  },
+  "demos": [
+    {
+      "premise": "Small white dog jumping to catch a ball.",
+      "hypothesis": "A small white dog is jumping to catch a yellow ball.",
+      "label": 1,
+      "shown_label": 1,
+      "pool_index": 382799
+    },
+    {
+      "premise": "A man with a beard reclines in the snow.",
+      "hypothesis": "A man is outside in the snow.",
+      "label": 0,
+      "shown_label": 0,
+      "pool_index": 302477
+    },
+    {
+      "premise": "Two older men are having a conversation.",
+      "hypothesis": "Two men are talking.",
+      "label": 0,
+      "shown_label": 0,
+      "pool_index": 203206
+    },
+    {
+      "premise": "People look at seafood in a store.",
+      "hypothesis": "People doing some grocery shopping at a seafood store",
+      "label": 1,
+      "shown_label": 1,
+      "pool_index": 239072
+    },
+    {
+      "premise": "A white dog lifts its paw as it stands on the grass near striped poles.",
+      "hypothesis": "The dog is getting ready to pee.",
+      "label": 1,
+      "shown_label": 1,
+      "pool_index": 318879
+    },
+    {
+      "premise": "two little boys play with a puddle.",
+      "hypothesis": "two boys are fighting.",
+      "label": 2,
+      "shown_label": 2,
+      "pool_index": 171722
+    },
+    {
+      "premise": "Group of men and women holding sheet music and singing.",
+      "hypothesis": "A woman practices violin.",
+      "label": 2,
+      "shown_label": 2,
+      "pool_index": 281528
+    },
+    {
+      "premise": "A man takes a photo of a woman wearing an oriental style hat on a small dock.",
+      "hypothesis": "A man takes a picture of a woman wearing a hat",
+      "label": 0,
+      "shown_label": 0,
+      "pool_index": 330220
+    },
+    {
+      "premise": "The archery group is participating in a local parade.",
+      "hypothesis": "The archery group wasn't invited to the parade.",
+      "label": 2,
+      "shown_label": 2,
+      "pool_index": 458642
+    },
+    {
+      "premise": "A man in a black and blue checkered hooded sweater is looking at a Levi's advertisement that says, \"We Are All Workers.\"",
+      "hypothesis": "A man is getting ready to spray paint an advertisement.",
+      "label": 1,
+      "shown_label": 1,
+      "pool_index": 402702
+    },
+    {
+      "premise": "A Batista making coffee with another person in the background writing on a clipboard.",
+      "hypothesis": "Someone is making coffee",
+      "label": 0,
+      "shown_label": 0,
+      "pool_index": 31910
+    },
+    {
+      "premise": "Three men in white shirts, one with a blue cap, glasses and holding a book amongst a crowd.",
+      "hypothesis": "the men are in the dark.",
+      "label": 2,
+      "shown_label": 2,
+      "pool_index": 374755
+    }
+  ]
+}
